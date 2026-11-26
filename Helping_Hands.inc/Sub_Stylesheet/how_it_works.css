@@ -1,0 +1,133 @@
+@import url("main.css"); 
+/* How It Works Section Styles */
+.how-it-works-section {
+    padding: 80px 20px;
+    background:var(--color-white);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+}
+
+.how-it-works-section .container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* Section Header */
+.section-header {
+    text-align: center;
+    margin-bottom: 70px;
+}
+
+.section-header h2 {
+    font-family: var(--font-serif);
+    font-size: 2.75rem;
+    color: var(--color-primary-hover);
+    font-weight: 700;
+    margin-bottom: 12px;
+    line-height: 1.2;
+}
+
+.section-header p {
+    font-size: 1.05rem;
+    color: var(--color-primary);
+    font-family: var(--font-sans);
+}
+
+/* Feature Rows Layout */
+.features-list {
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+}
+
+.feature-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 40px;
+}
+
+/* Image Link & Styling */
+.feature-img-link {
+    flex-shrink: 0;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.feature-img-link img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    transition: transform var(--transition-default);
+}
+
+.feature-img-link:hover img {
+    transform: translateY(-4px);
+}
+
+.feature-img-link:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 8px;
+}
+
+/* Content Styling */
+.feature-content h3 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.feature-content h3 a {
+    color: var(--color-ink);
+    text-decoration: none;
+    transition: color var(--transition-default);
+}
+
+.feature-content h3 a:hover {
+    color: var(--color-accent-hover);
+}
+
+.feature-content h3 a:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+.feature-content p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--color-ink);
+    margin: 0;
+}
+
+/* Read More Link */
+.read-more {
+    color: var(--color-accent);
+    text-decoration: none;
+    font-weight: 600;
+    margin-left: 4px;
+    transition: color var(--transition-default);
+}
+
+.read-more:hover {
+    color: var(--color-accent-hover);
+    text-decoration: underline;
+}
+
+.read-more:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+/* Responsive Design for Mobile / Tablets */
+@media (max-width: 768px) {
+    .feature-row {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 20px;
+    }
+
+    .section-header h2 {
+        font-size: 2.2rem;
+    }
+}

@@ -1,0 +1,66 @@
+@import url("Header.css");
+@import url("Hero.css");
+@import url("Footer.css");
+
+* {
+    margin: 0;    padding: 0;
+    box-sizing: border-box;
+}
+:root {
+/* Core Brand Colors */
+  --color-primary: #4a75d1;
+  --color-primary-hover: #1e40af;
+  --color-accent: #1877f2;
+  --color-accent-hover: #145dbf;
+  --color-white: #ffffff;
+  --color-ink: #0c1a30;
+  --color-muted: #94a3b8;
+  --border-soft: #cbd5e1;
+  --secondary: #44cfa2;
+  --n_primary: #abc4ff;
+  --nn_primary: #739dffb5;
+  
+  /* Background Tints */
+  --header-bg-start: #edf3ff;
+  --header-bg-end: #eceaff;
+  --header-border: #d4e3ff;
+  --color-input-bg: #eef4f8;
+  --color-input-placeholder: #728299;
+
+  /* Typography */
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  
+  /* Hero Enhancements */
+  --hero-title-color: #1a365d;        /* Deep blue for strong contrast on white background */
+  --hero-subtitle-color: #334155;     /* Slate color for tagline readability */
+  --hero-overlay-mobile: rgba(255, 255, 255, 0.85); /* Light backdrop for mobile text readability */
+  
+  /* Transitions & Radii */
+  --transition-default: 0.2s ease-in-out;
+  --radius-btn: 50px;
+}
+body{
+  overflow-x: hidden;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+p,h1,h2,h3,h4,h5,h6,span, a label {
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+/* Keyboard accessibility */
+.nav_link:focus-visible,
+.book_btn:focus-visible,
+.login_btn:focus-visible,
+.signup_button:focus-visible,
+.submit_btn:focus-visible,
+.hero .btn-primary:focus-visible,
+.subscribe-form button:focus-visible,
+.footer-nav a:focus-visible,
+#menu_open:focus-visible,
+.close_button:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}

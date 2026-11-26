@@ -1,0 +1,301 @@
+/* =========================================
+   Services & Booking Stylesheet (Mobile First)
+   ========================================= */
+
+.services-main {
+    padding-top: 90px;
+    background: linear-gradient(180deg, var(--header-bg-start) 0%, var(--header-bg-end) 100%);
+    min-height: 100vh;
+}
+
+.services-section {
+    padding: 30px 16px 80px;
+}
+
+.services-section .container {
+    max-width: 1050px;
+    margin: 0 auto;
+}
+
+/* Section Header */
+.section-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-header h2 {
+    font-family: var(--font-serif);
+    font-size: 2.2rem;
+    color: var(--hero-title-color);
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.section-header p {
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    color: #334155;
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.5;
+}
+
+/* Services List */
+.services-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Service Card (Mobile First: stacked) */
+.service-card {
+    background-color: var(--color-white);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(12, 26, 48, 0.05);
+    border: 1px solid var(--border-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    transition: transform var(--transition-default);
+}
+
+.service-card:hover {
+    transform: translateY(-2px);
+}
+
+.service-img {
+    width: 100%;
+    height: 180px;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: var(--color-input-bg);
+}
+
+.service-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.service-details h3 {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    color: var(--hero-title-color);
+    margin-bottom: 6px;
+}
+
+.service-desc {
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    color: #1e293b; /* High contrast readable dark text */
+    line-height: 1.5;
+    margin-bottom: 8px;
+}
+
+.read-more {
+    font-size: 0.85rem;
+    color: var(--color-accent);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.read-more:hover {
+    text-decoration: underline;
+}
+
+/* Service Meta (Duration, Price, Button) */
+.service-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--border-soft);
+    padding-top: 14px;
+}
+
+.duration, .price {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+.book-btn {
+    background-color: var(--hero-title-color);
+    color: var(--color-white);
+    border: none;
+    padding: 10px 20px;
+    border-radius: var(--radius-btn);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color var(--transition-default);
+}
+
+.book-btn:hover {
+    background-color: var(--color-accent);
+}
+
+/* =========================================
+   Booking Modal & Calendar Styles
+   ========================================= */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(12, 26, 48, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    padding: 16px;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-container {
+    background: var(--color-white);
+    width: 100%;
+    max-width: 550px;
+    border-radius: 16px;
+    padding: 24px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.close-btn {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--color-ink);
+}
+
+.modal-header h3 {
+    font-family: var(--font-serif);
+    color: var(--hero-title-color);
+    margin-bottom: 4px;
+}
+
+.modal-header p {
+    font-size: 0.85rem;
+    color: #64748b;
+    margin-bottom: 14px;
+}
+
+.role-toggle-bar {
+    background: var(--header-bg-start);
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--hero-title-color);
+    margin-bottom: 16px;
+}
+
+.calendar-picker-group {
+    margin-bottom: 20px;
+}
+
+.calendar-picker-group label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.calendar-picker-group input[type="date"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border-soft);
+    border-radius: 8px;
+    font-family: var(--font-sans);
+}
+
+.time-slots-container h4 {
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+    color: var(--hero-title-color);
+}
+
+.slots-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    max-height: 220px;
+    overflow-y: auto;
+}
+
+.slot-card {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border-soft);
+    background: var(--color-white);
+    font-size: 0.85rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.slot-card.available {
+    border-color: var(--secondary);
+    background: #f0fdf4;
+    color: #166534;
+}
+
+.slot-card.available:hover {
+    background: #dcfce7;
+}
+
+.slot-card.booked {
+    background: #f1f5f9;
+    color: #94a3b8;
+    border-color: #cbd5e1;
+    cursor: not-allowed;
+}
+
+.slot-card.booked .slot-details {
+    font-size: 0.75rem;
+    font-style: italic;
+    margin-top: 2px;
+}
+
+/* Tablet & Desktop Layout */
+@media (min-width: 768px) {
+    .service-card {
+        flex-direction: row;
+        align-items: center;
+        padding: 24px;
+        gap: 24px;
+    }
+
+    .service-img {
+        width: 120px;
+        height: 120px;
+        flex-shrink: 0;
+    }
+
+    .service-details {
+        flex-grow: 1;
+    }
+
+    .service-meta {
+        flex-direction: column;
+        align-items: flex-end;
+        border-top: none;
+        border-left: 1px solid var(--border-soft);
+        padding-top: 0;
+        padding-left: 24px;
+        gap: 10px;
+    }
+}

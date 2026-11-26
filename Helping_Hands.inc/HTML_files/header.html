@@ -1,0 +1,64 @@
+<header id="site_header">
+    <a href="index.html#hero" id="logo" aria-label="Helping Hands home">
+        <img src="../Media/Helping_hands_logo.png" alt="Helping Hands Logo">
+    </a>
+
+    <nav id="main_navigation" aria-label="Main navigation">
+        <ul class="nav_list">
+            <li><a href="index.html#hero" class="nav_link">Home</a></li>
+            <li><a href="how_it_works.html#how_it_works" class="nav_link">How It Works</a></li>
+            <li><a href="our_team.html#our_team" class="nav_link">Our Team</a></li>
+            <li><a href="book_a_session.html#book_session" class="nav_link">Book a Session</a></li>
+            <li><a href="index.html#contact" class="nav_link">Contact</a></li>
+        </ul>
+        <div class="nav_actions">
+            <button id="login_trigger" type="button" class="login_button">
+                Log In
+            </button>
+            <button id="signup_trigger" type="button" class="signup_button">
+                Sign Up
+            </button>
+        </div>
+    </nav>
+
+    <button id="menu_open" type="button" aria-label="Open navigation" aria-controls="main_navigation" aria-expanded="false">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+    </button>
+
+</header>
+
+<!-- login/sign up form -->
+<div id="auth_modal" class="modal_overlay" role="dialog" aria-modal="true" aria-labelledby="auth_modal_title" aria-hidden="true">
+    <div class="modal_content">
+        <button id="close_modal" type="button" class="close_button" aria-label="Close modal">
+            &times;
+        </button>
+        <h2 class="modal_title" id="auth_modal_title">
+            Sign Up
+        </h2>
+        <p class="modal_subtitle">
+            <span id="auth_prompt">
+                Already have an account?
+            </span>
+            <a href="#login" id="toggle_auth_mode">
+                Log In
+            </a>
+        </p>
+
+        <form id="email_auth_form" class="auth_form" action="/api/signup" method="POST">
+            <div class="form_group">
+                <label for="auth_email">Email Address</label>
+                <input type="email" id="auth_email" name="email" autocomplete="email" required>
+            </div>
+            <div class="form_group">
+                <label for="auth_password">Password</label>
+                <input type="password" id="auth_password" name="password" autocomplete="new-password" minlength="8" required>
+            </div>
+            <button type="submit" class="submit_btn">
+                Create Account
+            </button>
+        </form>
+    </div>
+</div>

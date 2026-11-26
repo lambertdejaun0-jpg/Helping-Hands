@@ -1,0 +1,158 @@
+@import url("Header.css");
+@import url("main.css");
+@import url("Footer.css");
+
+/*Hero Section 'mobile first adapt'*/
+/* Mobile Gradient Overlay: ensures bold blue text stays clear and readable over light shapes */
+.hero {
+    position: relative;
+    width: 100%;
+    min-height: 520px;
+    display: flex;
+    align-items: center;
+    justify-content: center; /* Centers the content container horizontally on mobile */
+    background-image: url('../Media/HH_heroimg.png');
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    padding: 48px 24px;
+    overflow: hidden;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+     rgba(255, 255, 255, 0.95) 0%,
+     rgba(255, 255, 255, 0.88) 55%,
+     rgba(255, 255, 255, 0.40) 100%
+  );
+  z-index: 1;
+}
+.hero-container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.hero-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      max-width: 100%;
+}
+.hero-title {
+      font-family: var(--font-serif);
+      font-size: 2.6rem; /* Scaled up for mobile */
+      font-weight: 800;
+      color: var(--color-primary-hover); /* Deep rich blue */
+      line-height: 1.15;
+      margin-bottom: 16px;
+      letter-spacing: -0.5px;
+      text-align: center;
+      overflow-wrap: break-word;
+      word-break: break-word;
+}
+.hero-subtitle {
+      text-align: center;
+      font-family: var(--font-sans);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--color-primary); /* Medium brand blue */
+      line-height: 1.4;
+      margin-bottom: 28px;
+      overflow-wrap: break-word;
+      word-break: break-word;
+}
+.hero .btn-primary {
+  margin-top: 5%;
+  display: inline-block;
+  padding: 16px 40px;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 1.05rem;
+  text-decoration: none;
+  border-radius: 50px;
+  box-shadow: 0 4px 16px rgba(74, 117, 209, 0.35);
+  transition: background-color var(--transition-default), transform 0.15s ease;
+  text-align: center;
+}
+.hero .btn-primary:hover {
+  background-color: var(--color-primary-hover);
+  transform: translateY(-2px);
+}
+
+/*/////////////////////////////////////////////////////////*/
+
+/*Hero section 'laptop adapt'*/
+@media (min-width: 768px) {
+      .hero {
+        min-height: 90vh;
+        padding: 80px 56px;
+        justify-content: flex-start;
+        background-position: right center; /* Shifts focus so people sit on the right */
+      }
+      .hero-overlay {
+        background: linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.98) 0%,
+          rgba(255, 255, 255, 0.85) 45%,
+          rgba(255, 255, 255, 0) 75%
+        );
+      }
+      .hero-content {
+        align-items: flex-start;
+        text-align: left;
+        max-width: 600px; /* Restricts width to left side graphic frame */
+      }
+      .hero-title {
+        font-size: 3.8rem; /* Large desktop headline */
+        margin-bottom: 22px;
+        text-align: left;
+      }
+      .hero-subtitle {
+        font-size: 1.4rem;
+        margin-bottom: 36px;
+        text-align: left;
+      }
+}
+
+/*Hero section 'tablet adapt'*/
+@media (min-width: 768px) and (max-width: 1024px) {
+    .hero {
+      min-height: 600px;
+      padding: 64px 40px;
+      background-position: center;
+    }
+    .hero-content {
+      max-width: 520px;
+    }
+    .hero-title {
+      font-size: clamp(2.7rem, 5vw, 3.4rem);
+    }
+    .hero-subtitle {
+      font-size: 1.2rem;
+      max-width: 480px;
+    }
+    .hero .btn-primary {
+      padding: 14px 32px;
+    }
+}
+/*Smaller screens 'phone adapt'*/
+@media (max-width: 380px) {
+    .hero {
+      min-height: 460px;
+      padding: 36px 18px;
+    }
+    .hero-title {
+      font-size: 2.1rem;
+    }
+    .hero-subtitle {
+      font-size: 1rem;
+    }
+}

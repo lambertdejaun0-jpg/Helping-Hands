@@ -1,0 +1,219 @@
+@import url("main.css");
+
+.contact-section {
+    padding: 130px 20px 80px;
+    position: relative;
+    isolation: isolate;
+    background: var(--color-white);
+}
+
+.contact-section::before,
+.contact-section::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    pointer-events: none;
+}
+
+.contact-section::before {
+    height: 180px;
+    background: var(--header-border);
+    clip-path: polygon(
+        0 0, 100% 0, 100% 82%, 95% 81%, 90% 79%, 85% 77%,
+        80% 75%, 75% 72%, 70% 69%, 65% 66%, 60% 62%, 55% 58%,
+        50% 54%, 45% 50%, 40% 46%, 35% 42%, 30% 38%, 25% 34%,
+        20% 31%, 15% 28%, 10% 26%, 5% 24%, 0 24%
+    );
+    z-index: 0;
+}
+
+.contact-section::after {
+    height: 160px;
+    background: linear-gradient(
+        to bottom,
+        var(--nn_primary) 4px 82%,
+        var(--n_primary) 100%
+    );
+    clip-path: polygon(
+        0 0, 100% 0, 100% 75%, 95% 74%, 90% 72%, 85% 70%,
+        80% 68%, 75% 65%, 70% 62%, 65% 59%, 60% 55%, 55% 51%,
+        50% 47%, 45% 43%, 40% 39%, 35% 35%, 30% 31%, 25% 27%,
+        20% 24%, 15% 21%, 10% 19%, 5% 17%, 0 16%
+    );
+    z-index: 0;
+}
+
+.contact-section .container {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+.contact-section .section-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.contact-section .section-header h2 {
+    font-family: var(--font-serif);
+    font-size: 2.5rem;
+    color: var(--color-primary-hover);
+    font-weight: 700;
+}
+
+/* Contact Grid - Mobile First Stacked */
+.contact-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    text-align: center;
+}
+
+/* Columns */
+.contact-column h3 {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    color: var(--color-primary);
+    margin-bottom: 15px;
+}
+
+.contact-column p {
+    font-family: var(--font-sans);
+    font-size: 1.05rem;
+    color: var(--hero-subtitle-color);
+    line-height: 1.6;
+    margin-bottom: 8px;
+}
+
+.contact-column + .contact-column {
+    border-top: 1px solid var(--border-soft);
+    padding-top: 30px;
+}
+
+/* Map Container Styling */
+.map-container {
+    margin-top: 18px;
+    width: 100%;
+    height: 200px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border-soft);
+    box-shadow: 0 4px 12px rgba(12, 26, 48, 0.06);
+    background-color: var(--color-input-bg);
+}
+
+.map-container iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+}
+
+/* Social Links Column Layout */
+.social-links-column {
+    margin-top: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+}
+
+.social-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--hero-subtitle-color);
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color var(--transition-default), transform var(--transition-default);
+}
+
+.social-item img,
+.social-item svg {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    display: block;
+}
+
+.social-item svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.7;
+    flex: 0 0 28px;
+}
+
+.social-item:hover {
+    color: var(--color-accent);
+    transform: translateX(4px);
+}
+
+.social-item:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+/* Separate Linktree Button Styles */
+.linktree-container {
+    margin-top: 20px;
+}
+
+.linktree-btn {
+    display: inline-block;
+    background-color: var(--color-white);
+    color: var(--hero-title-color);
+    padding: 10px 20px;
+    border-radius: var(--radius-btn);
+    text-decoration: none;
+    font-weight: 600;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    box-shadow: 0 4px 12px rgba(12, 26, 48, 0.08);
+    border: 1px solid var(--border-soft);
+    transition: transform var(--transition-default), background-color var(--transition-default), border-color var(--transition-default);
+}
+
+.linktree-btn:hover {
+    transform: translateY(-2px);
+    background-color: var(--color-input-bg);
+    border-color: var(--color-accent);
+}
+
+.linktree-btn:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+/* Desktop & Tablet Adaptations */
+@media (min-width: 768px) {
+    .contact-grid {
+        flex-direction: row;
+        justify-content: space-around;
+        text-align: left;
+    }
+
+    .contact-column + .contact-column {
+        border-top: none;
+        padding-top: 0;
+        border-left: 1px solid var(--border-soft);
+        padding-left: 40px;
+    }
+
+    .social-links-column {
+        align-items: flex-start;
+    }
+
+    .contact-section {
+        padding: 150px 20px 120px;
+    }
+
+    .map-container {
+        height: 220px;
+    }
+}
