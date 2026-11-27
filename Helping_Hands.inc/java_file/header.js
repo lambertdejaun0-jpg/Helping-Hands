@@ -47,8 +47,7 @@ if (menuToggle && mainNav) {
 ================================= */
 
 // Get the modal elements from the HTML
-const loginTrigger = document.getElementById("login_trigger");
-const signupTrigger = document.getElementById("signup_trigger");
+const authTrigger = document.getElementById("auth_trigger");
 const authModal = document.getElementById("auth_modal");
 const closeModal = document.getElementById("close_modal");
 
@@ -85,9 +84,7 @@ function setAuthMode(isSignUp) {
 
     toggleLink.textContent = isSignUp ? "Log In" : "Sign Up";
 
-    authForm.action = isSignUp
-        ? "/api/signup"
-        : "/api/login";
+    authForm.action = "../php_files/auth_api.php";
 
     passwordInput.autocomplete = isSignUp
         ? "new-password"
@@ -113,6 +110,48 @@ function openAuthModal(isSignUp) {
     authModal.classList.add("show");
 }
 
+window.openAuthModal = (mode = "signup") => {
+    openAuthModal(mode !== "login");
+};
+
+if (authForm) {
+    authForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const status = document.getElementById("auth_status");
+        const formData = new FormData(authForm);
+        const payload = {
+            action: isSignUpMode ? "signup" : "login",
+            email: formData.get("email"),
+            password: formData.get("password")
+        };
+
+        if (status) {
+            status.textContent = isSignUpMode ? "Creating your account..." : "Signing in...";
+            status.className = "profile-status";
+        }
+
+        try {
+            const response = await fetch("../php_files/auth_api.php", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                credentials: "same-origin",
+                body: JSON.stringify(payload)
+            });
+            const data = await response.json();
+            if (!response.ok || !data.success) {
+                throw new Error(data.error || "Authentication failed. Please try again.");
+            }
+            closeAuthModal();
+            window.location.reload();
+        } catch (error) {
+            if (status) {
+                status.textContent = error.message || "Unable to connect. Please try again.";
+                status.className = "profile-status error";
+            }
+        }
+    });
+}
+
 
 // Close the login/signup modal
 function closeAuthModal() {
@@ -122,17 +161,9 @@ function closeAuthModal() {
 }
 
 
-// Login button
-if (loginTrigger) {
-    loginTrigger.addEventListener("click", () => {
-        openAuthModal(false);
-    });
-}
-
-
-// Signup button
-if (signupTrigger) {
-    signupTrigger.addEventListener("click", () => {
+// Combined login / signup button
+if (authTrigger) {
+    authTrigger.addEventListener("click", () => {
         openAuthModal(true);
     });
 }

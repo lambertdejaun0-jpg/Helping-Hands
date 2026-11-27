@@ -14,7 +14,7 @@
     <div id="header_placeholder"></div>
 
     <!-- Main Services Section -->
-    <main class="services-main">
+    <main id="book_session" class="services-main">
         <section class="services-section">
             <div class="container">
                 
@@ -30,12 +30,11 @@
                     <!-- Service 1 -->
                     <div class="service-card">
                         <div class="service-img">
-                            <img src="../media/single_parents.jpg" alt="Single Parents Support">
+                            <img src="../Media/single_parents.jpg" alt="Single Parents Support">
                         </div>
                         <div class="service-details">
                             <h3>Single Parents Support</h3>
-                            <p class="service-desc">Empowering single parents through communication</p>
-                            <a href="#" class="read-more">Read more</a>
+                            <p class="service-desc">A supportive session focused on communication, parenting challenges, and building a practical support plan.</p>
                         </div>
                         <div class="service-meta">
                             <span class="duration">1 hr</span>
@@ -47,12 +46,11 @@
                     <!-- Service 2 -->
                     <div class="service-card">
                         <div class="service-img">
-                            <img src="../media/educational_career.jpg" alt="Educational and Career Support">
+                            <img src="../Media/educational_career.jpg" alt="Educational and Career Support">
                         </div>
                         <div class="service-details">
                             <h3>Educational and Career Support</h3>
-                            <p class="service-desc">We provide you with assistance in choosing your career path and your educational choice.</p>
-                            <a href="#" class="read-more">Read more</a>
+                            <p class="service-desc">Explore education and career choices, clarify your goals, and plan practical next steps with support.</p>
                         </div>
                         <div class="service-meta">
                             <span class="duration">1 hr</span>
@@ -64,12 +62,11 @@
                     <!-- Service 3 -->
                     <div class="service-card">
                         <div class="service-img">
-                            <img src="../media/health_wellness.jpg" alt="Health and Wellness Support">
+                            <img src="../Media/health_wellness.jpg" alt="Health and Wellness Support">
                         </div>
                         <div class="service-details">
                             <h3>Health and Wellness Support</h3>
-                            <p class="service-desc">We help you with your health wellness, one consultation at a time.</p>
-                            <a href="#" class="read-more">Read more</a>
+                            <p class="service-desc">Discuss wellness goals and develop supportive, realistic steps toward healthier routines.</p>
                         </div>
                         <div class="service-meta">
                             <span class="duration">1 hr</span>
@@ -81,12 +78,11 @@
                     <!-- Service 4 -->
                     <div class="service-card">
                         <div class="service-img">
-                            <img src="../media/prenatal.jpg" alt="Pre-natal and Postpartum Counselling">
+                            <img src="../Media/prenatal.jpg" alt="Pre-natal and Postpartum Counselling">
                         </div>
                         <div class="service-details">
                             <h3>Pre-natal and Postpartum Counselling</h3>
-                            <p class="service-desc">Guiding Families Through Every Chapter: Pre-natal to Postpartum Care</p>
-                            <a href="#" class="read-more">Read more</a>
+                            <p class="service-desc">Receive caring support for emotional well-being and the changes that come with pregnancy and postpartum life.</p>
                         </div>
                         <div class="service-meta">
                             <span class="duration">1 hr</span>
@@ -100,37 +96,40 @@
         </section>
     </main>
 
-    <!-- Booking Calendar Modal with Role-Based Data Hiding -->
     <div id="booking_modal" class="modal-overlay" aria-hidden="true">
-        <div class="modal-container">
+        <div class="modal-container" role="dialog" aria-modal="true" aria-labelledby="modal_service_title">
             <button id="close_booking_modal" class="close-btn" aria-label="Close modal">&times;</button>
-            
             <div class="modal-header">
                 <h3 id="modal_service_title">Book a Session</h3>
-                <p>Select an available date and time slot below.</p>
-                <!-- Simulation toggle for testing Admin vs Public view -->
-                <div class="role-toggle-bar">
-                    <label>
-                        <input type="checkbox" id="admin_role_toggle"> Admin/CSR View (Show Client Details)
+                <p id="modal_service_description"></p>
+            </div>
+
+            <form id="booking_form">
+                <fieldset class="meeting-options">
+                    <legend>How would you like to meet?</legend>
+                    <label class="meeting-option">
+                        <input type="radio" name="meeting_type" value="zoom" required>
+                        Online via Zoom
                     </label>
-                </div>
-            </div>
+                    <label class="meeting-option">
+                        <input type="radio" name="meeting_type" value="in_person" required>
+                        In person
+                    </label>
+                </fieldset>
 
-            <div class="booking-body">
-                <!-- Date Picker Simulation -->
-                <div class="calendar-picker-group">
-                    <label for="booking_date">Choose Date:</label>
-                    <input type="date" id="booking_date" value="2026-10-27">
+                <p class="booking-format-help">
+                    For Zoom sessions, we&rsquo;ll email a sample booking confirmation to you.
+                    Your actual meeting link will be sent separately after your session is scheduled.
+                </p>
+
+                <div id="zoom_email_group" class="booking-email-group" hidden>
+                    <label for="zoom_email">Email address for your Zoom information</label>
+                    <input type="email" id="zoom_email" name="contact_email" maxlength="150" autocomplete="email">
                 </div>
 
-                <!-- Available Time Slots -->
-                <div class="time-slots-container">
-                    <h4>Available Time Slots for Selected Date</h4>
-                    <div class="slots-grid" id="slots_grid">
-                        <!-- Populated dynamically via connect.js -->
-                    </div>
-                </div>
-            </div>
+                <p id="booking_status" class="profile-status" role="status" aria-live="polite"></p>
+                <button type="submit" class="book-btn booking-submit-btn">Send Booking Request</button>
+            </form>
         </div>
     </div>
 
@@ -140,5 +139,6 @@
     <!-- JavaScript Files -->
     <script src="../java_file/header.js" defer></script>
     <script src="../java_file/connect.js" defer></script>
+    <script src="../java_file/booking.js" defer></script>
 </body>
 </html>

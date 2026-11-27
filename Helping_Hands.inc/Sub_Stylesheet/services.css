@@ -116,24 +116,24 @@
 }
 
 .book-btn {
-    background-color: var(--hero-title-color);
-    color: var(--color-white);
-    border: none;
-    padding: 10px 20px;
+    min-height: 40px;
+    padding: 9px 16px;
+    border: 1px solid var(--color-primary);
     border-radius: var(--radius-btn);
-    font-size: 0.85rem;
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    font-size: var(--fs-small);
     font-weight: 600;
     cursor: pointer;
     transition: background-color var(--transition-default);
 }
 
 .book-btn:hover {
-    background-color: var(--color-accent);
+    border-color: var(--color-primary-hover);
+    background-color: var(--color-primary-hover);
 }
 
-/* =========================================
-   Booking Modal & Calendar Styles
-   ========================================= */
+/* Booking request modal */
 .modal-overlay {
     position: fixed;
     top: 0;
@@ -188,80 +188,64 @@
     margin-bottom: 14px;
 }
 
-.role-toggle-bar {
-    background: var(--header-bg-start);
-    padding: 8px 12px;
-    border-radius: 6px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--hero-title-color);
-    margin-bottom: 16px;
-}
-
-.calendar-picker-group {
-    margin-bottom: 20px;
-}
-
-.calendar-picker-group label {
-    display: block;
-    font-size: 0.85rem;
-    font-weight: 600;
-    margin-bottom: 6px;
-}
-
-.calendar-picker-group input[type="date"] {
-    width: 100%;
-    padding: 10px;
-    border: 1px solid var(--border-soft);
-    border-radius: 8px;
-}
-
-.time-slots-container h4 {
-    font-size: 0.95rem;
-    margin-bottom: 12px;
-    color: var(--hero-title-color);
-}
-
-.slots-grid {
+.meeting-options {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
     gap: 10px;
-    max-height: 220px;
-    overflow-y: auto;
+    margin: 18px 0;
+    padding: 0;
+    border: 0;
 }
 
-.slot-card {
-    padding: 10px;
-    border-radius: 8px;
+.meeting-options legend,
+.booking-email-group label {
+    margin-bottom: 8px;
+    font-weight: 700;
+    color: var(--hero-title-color);
+}
+
+.meeting-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
     border: 1px solid var(--border-soft);
-    background: var(--color-white);
-    font-size: 0.85rem;
-    text-align: center;
+    border-radius: 8px;
     cursor: pointer;
-    transition: all 0.2s ease;
 }
 
-.slot-card.available {
-    border-color: var(--secondary);
-    background: var(--color-success-bg);
-    color: var(--color-success-text);
+.meeting-option input {
+    accent-color: var(--color-primary);
 }
 
-.slot-card.available:hover {
-    background: var(--color-success-bg-hover);
+.booking-format-help {
+    margin: 12px 0;
+    color: var(--color-text-soft);
+    font-size: var(--fs-small);
 }
 
-.slot-card.booked {
-    background: var(--color-disabled-bg);
-    color: var(--color-muted);
-    border-color: var(--border-soft);
-    cursor: not-allowed;
+.booking-email-group {
+    display: grid;
+    margin: 16px 0;
 }
 
-.slot-card.booked .slot-details {
-    font-size: 0.75rem;
-    font-style: italic;
-    margin-top: 2px;
+.booking-email-group[hidden] {
+    display: none;
+}
+
+.booking-email-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-soft);
+    border-radius: 8px;
+}
+
+.booking-submit-btn {
+    width: 100%;
+}
+
+.booking-submit-btn:disabled {
+    cursor: wait;
+    opacity: 0.7;
 }
 
 /* Tablet & Desktop Layout */

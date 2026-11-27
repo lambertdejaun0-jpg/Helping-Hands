@@ -12,12 +12,14 @@
             <li><a href="index.html#contact" class="nav_link">Contact</a></li>
         </ul>
         <div class="nav_actions">
-            <button id="login_trigger" type="button" class="login_button">
-                Log In
+            <button id="auth_trigger" type="button" class="auth_button">
+                <img src="../Media/Profile%22blue%22.png" alt="">
+                <span>Log In / Sign Up</span>
             </button>
-            <button id="signup_trigger" type="button" class="signup_button">
-                Sign Up
-            </button>
+            <a href="Profile.html" class="profile_nav_link" aria-label="My Profile">
+                <img src="../Media/Acc2.png" alt="">
+                <span>ACCOUNT</span>
+            </a>
         </div>
     </nav>
 
@@ -47,7 +49,7 @@
             </a>
         </p>
 
-        <form id="email_auth_form" class="auth_form" action="/api/signup" method="POST">
+        <form id="email_auth_form" class="auth_form" action="../php_files/auth_api.php" method="POST">
             <div class="form_group">
                 <label for="auth_email">Email Address</label>
                 <input type="email" id="auth_email" name="email" autocomplete="email" required>
@@ -59,6 +61,7 @@
             <button type="submit" class="submit_btn">
                 Create Account
             </button>
+            <p class="profile-status" id="auth_status" role="status" aria-live="polite"></p>
         </form>
     </div>
 </div>

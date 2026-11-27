@@ -1,0 +1,326 @@
+// java_file/profile.js
+document.addEventListener("DOMContentLoaded", () => {
+    const API_URL = "../php_files/profile_api.php";
+
+    const signedOutBox = document.getElementById("profile_signed_out");
+    const contentGrid = document.getElementById("profile_content");
+    const loginBtn = document.getElementById("profile_login_btn");
+    const logoutBtn = document.getElementById("logout_btn");
+    const loadStatus = document.getElementById("profile_load_status");
+
+    const avatarEl = document.getElementById("profile_avatar");
+    const avatarInput = document.getElementById("avatar_input");
+    const uploadAvatarBtn = document.getElementById("upload_avatar_btn");
+    const removeAvatarBtn = document.getElementById("remove_avatar_btn");
+    const avatarStatus = document.getElementById("avatar_status");
+
+    const displayNameEl = document.getElementById("profile_display_name");
+    const emailTextEl = document.getElementById("profile_email_text");
+    const createdEl = document.getElementById("profile_created");
+    const lastLoginEl = document.getElementById("profile_last_login");
+
+    const profileForm = document.getElementById("profile_form");
+    const nameInput = document.getElementById("profile_name");
+    const emailInput = document.getElementById("profile_email");
+    const phoneInput = document.getElementById("profile_phone");
+    const profileStatus = document.getElementById("profile_status");
+
+    const bookingsListEl = document.getElementById("bookings_list");
+    const bookingsStatus = document.getElementById("bookings_status");
+
+    const passwordForm = document.getElementById("password_form");
+    const currentPassInput = document.getElementById("current_password");
+    const newPassInput = document.getElementById("new_password");
+    const passwordStatus = document.getElementById("password_status");
+
+    function setStatus(el, message, type = "") {
+        if (!el) return;
+        el.textContent = message;
+        el.className = "profile-status" + (type ? ` ${type}` : "");
+    }
+
+    function getInitials(name, email) {
+        const source = (name || email || "?").trim();
+        const parts = source.split(/\s+/);
+        if (parts.length >= 2) {
+            return (parts[0][0] + parts[1][0]).toUpperCase();
+        }
+        return source.slice(0, 2).toUpperCase();
+    }
+
+    function renderAvatar(user) {
+        if (user.avatar) {
+            avatarEl.innerHTML = `<img src="${escapeAttr(user.avatar)}" alt="${escapeAttr(user.full_name || "Profile photo")}">`;
+            removeAvatarBtn.hidden = false;
+        } else {
+            avatarEl.textContent = getInitials(user.full_name, user.email);
+            removeAvatarBtn.hidden = true;
+        }
+    }
+
+    function escapeHtml(str) {
+        const div = document.createElement("div");
+        div.textContent = str ?? "";
+        return div.innerHTML;
+    }
+
+    function escapeAttr(str) {
+        return escapeHtml(String(str ?? "")).replace(/"/g, "&quot;");
+    }
+
+    function renderBookings(bookings) {
+        if (!Array.isArray(bookings) || bookings.length === 0) {
+            bookingsListEl.innerHTML = `
+                <div class="bookings-empty">
+                    <p>You don&rsquo;t have any bookings yet.</p>
+                </div>
+            `;
+            return;
+        }
+
+        bookingsListEl.innerHTML = bookings.map((b) => {
+            const rawStatus = String(b.status || "pending").toLowerCase();
+            const status = ["pending", "upcoming", "completed", "cancelled"].includes(rawStatus)
+                ? rawStatus
+                : "pending";
+            const meetingType = b.meeting_type === "zoom" ? "Online (Zoom)" : "In person";
+            const requestedOn = b.created_at
+                ? new Date(b.created_at).toLocaleDateString()
+                : "—";
+            const canCancel = status === "pending" || status === "upcoming";
+            return `
+                <article class="booking-item" data-booking-id="${escapeAttr(b.id)}">
+                    <div class="booking-body">
+                        <div class="booking-top">
+                            <span class="booking-title">${escapeHtml(b.service || "Session Booking")}</span>
+                            <span class="booking-badge ${escapeAttr(status)}">${escapeHtml(status)}</span>
+                        </div>
+                        <div class="booking-details">
+                            <span><strong>Format:</strong> ${meetingType}</span>
+                            <span><strong>Requested:</strong> ${escapeHtml(requestedOn)}</span>
+                            ${b.contact_email ? `<span><strong>Contact:</strong> ${escapeHtml(b.contact_email)}</span>` : ""}
+                        </div>
+                    </div>
+                    ${canCancel ? `
+                        <div class="booking-actions">
+                            <button type="button" class="booking-cancel-btn" data-cancel-id="${escapeAttr(b.id)}">Cancel</button>
+                        </div>
+                    ` : ""}
+                </article>
+            `;
+        }).join("");
+    }
+
+    function populateProfile(user, bookings) {
+        signedOutBox.hidden = true;
+        contentGrid.hidden = false;
+
+        renderAvatar(user);
+        displayNameEl.textContent = user.full_name || "Client";
+        emailTextEl.textContent = user.email || "";
+        createdEl.textContent = user.created_at || "—";
+        lastLoginEl.textContent = user.last_login || "—";
+
+        nameInput.value = user.full_name || "";
+        emailInput.value = user.email || "";
+        phoneInput.value = user.phone || "";
+
+        renderBookings(bookings);
+    }
+
+    async function loadProfile() {
+        setStatus(loadStatus, "Loading profile...");
+        try {
+            const res = await fetch(`${API_URL}?action=get`, { credentials: "same-origin" });
+            if (res.status === 401) {
+                signedOutBox.hidden = false;
+                contentGrid.hidden = true;
+                setStatus(loadStatus, "Please log in to view your account.", "");
+                return;
+            }
+            const data = await res.json();
+            if (!res.ok || !data.success) {
+                throw new Error(data.error || "Could not load your profile.");
+            }
+            populateProfile(data.user, data.bookings || []);
+            setStatus(loadStatus, "");
+        } catch (err) {
+            signedOutBox.hidden = false;
+            contentGrid.hidden = true;
+            setStatus(loadStatus, err.message || "Unable to load your profile. Please try again.", "error");
+        }
+    }
+
+    // Login / Logout triggers
+    loginBtn?.addEventListener("click", () => {
+        if (typeof window.openAuthModal === "function") {
+            window.openAuthModal("login");
+        } else {
+            setStatus(loadStatus, "The sign-in form is still loading. Please try again shortly.");
+        }
+    });
+
+    logoutBtn?.addEventListener("click", async () => {
+        try {
+            const res = await fetch(API_URL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                credentials: "same-origin",
+                body: JSON.stringify({ action: "logout" })
+            });
+            const data = await res.json();
+            if (!res.ok || !data.success) {
+                throw new Error(data.error || "Could not log out.");
+            }
+            window.location.reload();
+        } catch (err) {
+            setStatus(profileStatus, err.message || "Unable to log out. Please try again.", "error");
+        }
+    });
+
+    // Avatar upload
+    uploadAvatarBtn?.addEventListener("click", () => avatarInput.click());
+
+    avatarInput?.addEventListener("change", async () => {
+        const file = avatarInput.files?.[0];
+        if (!file) return;
+
+        setStatus(avatarStatus, "Uploading photo...");
+        const formData = new FormData();
+        formData.append("action", "upload_avatar");
+        formData.append("avatar", file);
+
+        try {
+            const res = await fetch(API_URL, {
+                method: "POST",
+                body: formData,
+                credentials: "same-origin"
+            });
+            const data = await res.json();
+            if (!res.ok || !data.success) {
+                setStatus(avatarStatus, data.error || "Upload failed.", "error");
+                return;
+            }
+            renderAvatar({ avatar: data.avatar, full_name: nameInput.value, email: emailInput.value });
+            setStatus(avatarStatus, data.message, "success");
+        } catch (err) {
+            setStatus(avatarStatus, "Network error while uploading.", "error");
+        } finally {
+            avatarInput.value = "";
+        }
+    });
+
+    // Remove avatar
+    removeAvatarBtn?.addEventListener("click", async () => {
+        setStatus(avatarStatus, "Removing photo...");
+        const formData = new FormData();
+        formData.append("action", "remove_avatar");
+
+        try {
+            const res = await fetch(API_URL, {
+                method: "POST",
+                body: formData,
+                credentials: "same-origin"
+            });
+            const data = await res.json();
+            if (!res.ok || !data.success) {
+                setStatus(avatarStatus, data.error || "Could not remove photo.", "error");
+                return;
+            }
+            renderAvatar({ avatar: "", full_name: nameInput.value, email: emailInput.value });
+            setStatus(avatarStatus, data.message, "success");
+        } catch (err) {
+            setStatus(avatarStatus, "Network error.", "error");
+        }
+    });
+
+    // Save personal details & email
+    profileForm?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        setStatus(profileStatus, "Saving changes...");
+
+        try {
+            const res = await fetch(API_URL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                credentials: "same-origin",
+                body: JSON.stringify({
+                    action: "update_details",
+                    full_name: nameInput.value.trim(),
+                    email: emailInput.value.trim(),
+                    phone: phoneInput.value.trim()
+                })
+            });
+            const data = await res.json();
+            if (!res.ok || !data.success) {
+                setStatus(profileStatus, data.error || "Could not update profile.", "error");
+                return;
+            }
+            populateProfile(data.user, []);
+            await loadProfile();
+            setStatus(profileStatus, data.message, "success");
+        } catch (err) {
+            setStatus(profileStatus, "Network error while saving.", "error");
+        }
+    });
+
+    // Cancel booking
+    bookingsListEl?.addEventListener("click", async (e) => {
+        const btn = e.target.closest("[data-cancel-id]");
+        if (!btn) return;
+
+        const bookingId = btn.getAttribute("data-cancel-id");
+        setStatus(bookingsStatus, "Cancelling booking...");
+
+        try {
+            const res = await fetch(API_URL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                credentials: "same-origin",
+                body: JSON.stringify({
+                    action: "cancel_booking",
+                    booking_id: bookingId
+                })
+            });
+            const data = await res.json();
+            if (!res.ok || !data.success) {
+                setStatus(bookingsStatus, data.error || "Could not cancel booking.", "error");
+                return;
+            }
+            setStatus(bookingsStatus, data.message, "success");
+            loadProfile();
+        } catch (err) {
+            setStatus(bookingsStatus, "Network error.", "error");
+        }
+    });
+
+    // Change password
+    passwordForm?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        setStatus(passwordStatus, "Updating password...");
+
+        try {
+            const res = await fetch(API_URL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                credentials: "same-origin",
+                body: JSON.stringify({
+                    action: "change_password",
+                    current_password: currentPassInput.value,
+                    new_password: newPassInput.value
+                })
+            });
+            const data = await res.json();
+            if (!res.ok || !data.success) {
+                setStatus(passwordStatus, data.error || "Could not update password.", "error");
+                return;
+            }
+            passwordForm.reset();
+            setStatus(passwordStatus, data.message, "success");
+        } catch (err) {
+            setStatus(passwordStatus, "Network error.", "error");
+        }
+    });
+
+    loadProfile();
+});

@@ -1,0 +1,11 @@
+[
+    {
+        "id": "bkg_101",
+        "user_email": "demo@example.com",
+        "service": "Wellness Consultation",
+        "date": "2026-12-05",
+        "time": "10:00 AM",
+        "notes": "Initial check-in session",
+        "status": "upcoming"
+    }
+]

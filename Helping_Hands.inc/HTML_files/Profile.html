@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Helping Hands Inc. - My Profile</title>
+
+    <link rel="stylesheet" href="../Main_Stylesheet/main.css">
+</head>
+<body>
+
+    <div id="header_placeholder"></div>
+
+    <main class="profile-main">
+        <section id="profile" class="profile-section">
+            <div class="container">
+
+                <div class="section-header">
+                    <h2>My Profile</h2>
+                    <p>Manage your profile photo, contact details, bookings, and account security.</p>
+                </div>
+
+                <div id="profile_signed_out" class="profile-card profile-empty" hidden>
+                    <h3>You&rsquo;re not logged in</h3>
+                    <p>Please log in or sign up to view your profile and bookings.</p>
+                    <p class="profile-status" id="profile_load_status" role="status" aria-live="polite"></p>
+                    <button type="button" id="profile_login_btn" class="profile-btn">Log In</button>
+                </div>
+
+                <div id="profile_content" class="profile-grid" hidden>
+
+                    <!-- Left Summary Card -->
+                    <div class="profile-card profile-summary">
+                        <div class="profile-avatar-wrap">
+                            <div class="profile-avatar" id="profile_avatar" aria-hidden="true">?</div>
+                            <input type="file" id="avatar_input" accept="image/jpeg,image/png,image/webp" hidden>
+                            <div class="profile-avatar-actions">
+                                <button type="button" id="upload_avatar_btn" class="profile-upload-btn">Change Photo</button>
+                                <button type="button" id="remove_avatar_btn" class="profile-upload-btn remove-btn" hidden>Remove</button>
+                            </div>
+                        </div>
+
+                        <h3 id="profile_display_name">Your Name</h3>
+                        <span class="profile-role">Client</span>
+                        <p id="profile_email_text"></p>
+                        <p class="profile-status" id="avatar_status" role="status" aria-live="polite"></p>
+
+                        <dl class="profile-meta">
+                            <div>
+                                <dt>Member since</dt>
+                                <dd id="profile_created"></dd>
+                            </div>
+                            <div>
+                                <dt>Last login</dt>
+                                <dd id="profile_last_login"></dd>
+                            </div>
+                        </dl>
+
+                        <a href="book_a_session.html#book_session" class="profile-btn profile-btn-outline">Book a Session</a>
+                        <button type="button" id="logout_btn" class="profile-link-btn">Log Out</button>
+                    </div>
+
+                    <!-- Right Stack -->
+                    <div class="profile-stack">
+
+                        <!-- Personal Details & Email -->
+                        <div class="profile-card">
+                            <h3>Personal Details</h3>
+                            <form id="profile_form" novalidate>
+                                <div class="profile-field">
+                                    <label for="profile_name">Full Name</label>
+                                    <input type="text" id="profile_name" name="full_name" autocomplete="name" maxlength="100" required>
+                                </div>
+                                <div class="profile-field">
+                                    <label for="profile_email">Email Address</label>
+                                    <input type="email" id="profile_email" name="email" autocomplete="email" maxlength="150" required>
+                                </div>
+                                <div class="profile-field">
+                                    <label for="profile_phone">Phone Number</label>
+                                    <input type="tel" id="profile_phone" name="phone" autocomplete="tel" maxlength="30">
+                                </div>
+                                <button type="submit" class="profile-btn">Save Changes</button>
+                                <p class="profile-status" id="profile_status" role="status" aria-live="polite"></p>
+                            </form>
+                        </div>
+
+                        <!-- My Bookings -->
+                        <div class="profile-card">
+                            <div class="bookings-header">
+                                <h3>My Bookings</h3>
+                                <a href="book_a_session.html#book_session" class="profile-upload-btn">+ New Booking</a>
+                            </div>
+                            <div id="bookings_list" class="bookings-list">
+                                <p class="bookings-empty">Loading your bookings...</p>
+                            </div>
+                            <p class="profile-status" id="bookings_status" role="status" aria-live="polite"></p>
+                        </div>
+
+                        <!-- Change Password -->
+                        <div class="profile-card">
+                            <h3>Change Password</h3>
+                            <form id="password_form" novalidate>
+                                <div class="profile-field">
+                                    <label for="current_password">Current Password</label>
+                                    <input type="password" id="current_password" autocomplete="current-password" required>
+                                </div>
+                                <div class="profile-field">
+                                    <label for="new_password">New Password</label>
+                                    <input type="password" id="new_password" autocomplete="new-password" minlength="8" required>
+                                </div>
+                                <button type="submit" class="profile-btn">Update Password</button>
+                                <p class="profile-status" id="password_status" role="status" aria-live="polite"></p>
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <div id="footer_placeholder"></div>
+
+    <script src="../java_file/header.js" defer></script>
+    <script src="../java_file/connect.js" defer></script>
+    <script src="../java_file/profile.js" defer></script>
+
+</body>
+</html>
