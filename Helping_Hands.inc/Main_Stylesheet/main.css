@@ -1,13 +1,21 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
 @import url("Header.css");
 @import url("Hero.css");
 @import url("Footer.css");
+@import url("../Sub_Stylesheet/services.css");
+@import url("../Sub_Stylesheet/how_it_works.css");
+@import url("../Sub_Stylesheet/our_team.css");
+@import url("../Sub_Stylesheet/contact.css");
 
-* {
-    margin: 0;    padding: 0;
-    box-sizing: border-box;
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
+
 :root {
-/* Core Brand Colors */
   --color-primary: #4a75d1;
   --color-primary-hover: #1e40af;
   --color-accent: #1877f2;
@@ -19,48 +27,170 @@
   --secondary: #44cfa2;
   --n_primary: #abc4ff;
   --nn_primary: #739dffb5;
-  
-  /* Background Tints */
+
   --header-bg-start: #edf3ff;
   --header-bg-end: #eceaff;
   --header-border: #d4e3ff;
   --color-input-bg: #eef4f8;
   --color-input-placeholder: #728299;
 
-  /* Typography */
-  --font-serif: 'Playfair Display', Georgia, serif;
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  
-  /* Hero Enhancements */
-  --hero-title-color: #1a365d;        /* Deep blue for strong contrast on white background */
-  --hero-subtitle-color: #334155;     /* Slate color for tagline readability */
-  --hero-overlay-mobile: rgba(255, 255, 255, 0.85); /* Light backdrop for mobile text readability */
-  
-  /* Transitions & Radii */
+  --hero-title-color: #1a365d;
+  --hero-subtitle-color: #334155;
+  --hero-overlay-mobile: rgba(255, 255, 255, 0.85);
+
+  --color-text: #1e293b;
+  --color-text-soft: #475569;
+  --color-slate: #64748b;
+  --color-success-bg: #f0fdf4;
+  --color-success-bg-hover: #dcfce7;
+  --color-success-text: #166534;
+  --color-disabled-bg: #f1f5f9;
+  --color-team-card-bg: rgb(171 196 255 / 90%);
+
+  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  --fs-body: clamp(0.95rem, 0.92rem + 0.15vw, 1.05rem);
+  --fs-small: 0.875rem;
+  --fs-h1: clamp(2.25rem, 1.6rem + 3vw, 3.8rem);
+  --fs-h2: clamp(1.85rem, 1.4rem + 2vw, 2.75rem);
+  --fs-h3: clamp(1.25rem, 1.1rem + 0.8vw, 1.6rem);
+  --fs-h4: clamp(1.1rem, 1.02rem + 0.4vw, 1.25rem);
+  --fs-h5: 1rem;
+  --fs-h6: 0.8rem;
+
+  --lh-tight: 1.15;
+  --lh-heading: 1.25;
+  --lh-body: 1.65;
+  --ls-heading: -0.02em;
+  --ls-eyebrow: 0.08em;
+
   --transition-default: 0.2s ease-in-out;
   --radius-btn: 50px;
+  --radius-card: 16px;
+  --shadow-soft: 0 4px 12px rgba(12, 26, 48, 0.06);
+  --shadow-lift: 0 12px 28px rgba(12, 26, 48, 0.12);
+  --shadow-team-card-hover: 0 12px 28px rgba(12, 26, 48, 0.1);
+  --shadow-linktree: 0 4px 12px rgba(12, 26, 48, 0.08);
+  --shadow-header: 0 4px 10px rgba(0, 0, 0, 0.1);
+  --shadow-header-strong: 0 4px 10px rgba(0, 0, 0, 0.15);
+  --shadow-service-card: 0 4px 12px rgba(12, 26, 48, 0.05);
+  --shadow-modal: 0 10px 30px rgba(0, 0, 0, 0.2);
+  --shadow-team-card: 0 10px 20px rgba(16, 28, 52, 0.08);
+  --shadow-avatar: 0 4px 10px rgba(0, 0, 0, 0.08);
+  --shadow-hero-button: 0 4px 16px rgba(74, 117, 209, 0.35);
+  --overlay-modal: rgba(12, 26, 48, 0.6);
+  --hero-overlay-strong: rgba(255, 255, 255, 0.98);
+  --hero-overlay-medium: rgba(255, 255, 255, 0.88);
+  --hero-overlay-light: rgba(255, 255, 255, 0.4);
+  --hero-overlay-solid: rgba(255, 255, 255, 0.95);
+  --hero-overlay-clear: rgba(255, 255, 255, 0);
 }
-body{
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
   overflow-x: hidden;
   color: var(--color-ink);
+  background: var(--color-white);
   font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
-p,h1,h2,h3,h4,h5,h6,span, a label {
+
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+}
+
+::selection {
+  background: var(--n_primary);
+  color: var(--color-ink);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--hero-title-color);
+  line-height: var(--lh-heading);
+  text-wrap: balance;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  letter-spacing: var(--ls-heading);
+}
+
+h1 { font-size: var(--fs-h1); line-height: var(--lh-tight); }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); }
+
+h4, h5, h6 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+}
+
+h4 { font-size: var(--fs-h4); }
+h5 { font-size: var(--fs-h5); }
+h6 {
+  font-size: var(--fs-h6);
+  text-transform: uppercase;
+  letter-spacing: var(--ls-eyebrow);
+  color: var(--color-primary);
+}
+
+p {
+  color: var(--color-text);
+  text-wrap: pretty;
+}
+
+strong, b { font-weight: 700; }
+small { font-size: var(--fs-small); }
+
+p, h1, h2, h3, h4, h5, h6, span, a, label {
   overflow-wrap: break-word;
   word-break: break-word;
 }
 
-/* Keyboard accessibility */
-.nav_link:focus-visible,
-.book_btn:focus-visible,
-.login_btn:focus-visible,
-.signup_button:focus-visible,
-.submit_btn:focus-visible,
-.hero .btn-primary:focus-visible,
-.subscribe-form button:focus-visible,
-.footer-nav a:focus-visible,
-#menu_open:focus-visible,
-.close_button:focus-visible {
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  text-underline-offset: 0.25em;
+  text-decoration-thickness: 1.5px;
+  transition: color var(--transition-default),
+              text-decoration-color var(--transition-default);
+}
+
+a:hover {
+  color: var(--color-primary-hover);
+  text-decoration: underline;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+:focus-visible {
   outline: 3px solid var(--color-accent);
   outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }

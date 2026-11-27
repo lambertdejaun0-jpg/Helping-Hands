@@ -1,5 +1,3 @@
-@import url("main.css");
-
 .contact-section {
     padding: 130px 20px 80px;
     position: relative;
@@ -56,7 +54,6 @@
 }
 
 .contact-section .section-header h2 {
-    font-family: var(--font-serif);
     font-size: 2.5rem;
     color: var(--color-primary-hover);
     font-weight: 700;
@@ -72,14 +69,12 @@
 
 /* Columns */
 .contact-column h3 {
-    font-family: var(--font-serif);
     font-size: 1.5rem;
     color: var(--color-primary);
     margin-bottom: 15px;
 }
 
 .contact-column p {
-    font-family: var(--font-sans);
     font-size: 1.05rem;
     color: var(--hero-subtitle-color);
     line-height: 1.6;
@@ -99,7 +94,7 @@
     border-radius: 12px;
     overflow: hidden;
     border: 1px solid var(--border-soft);
-    box-shadow: 0 4px 12px rgba(12, 26, 48, 0.06);
+    box-shadow: var(--shadow-soft);
     background-color: var(--color-input-bg);
 }
 
@@ -125,7 +120,6 @@
     gap: 10px;
     text-decoration: none;
     color: var(--hero-subtitle-color);
-    font-family: var(--font-sans);
     font-size: 0.95rem;
     font-weight: 500;
     transition: color var(--transition-default), transform var(--transition-default);
@@ -172,9 +166,8 @@
     border-radius: var(--radius-btn);
     text-decoration: none;
     font-weight: 600;
-    font-family: var(--font-sans);
     font-size: 0.9rem;
-    box-shadow: 0 4px 12px rgba(12, 26, 48, 0.08);
+    box-shadow: var(--shadow-linktree);
     border: 1px solid var(--border-soft);
     transition: transform var(--transition-default), background-color var(--transition-default), border-color var(--transition-default);
 }

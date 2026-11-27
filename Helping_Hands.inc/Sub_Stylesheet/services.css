@@ -18,23 +18,21 @@
 }
 
 /* Section Header */
-.section-header {
+.services-main .section-header {
     text-align: center;
     margin-bottom: 40px;
 }
 
-.section-header h2 {
-    font-family: var(--font-serif);
+.services-main .section-header h2 {
     font-size: 2.2rem;
     color: var(--hero-title-color);
     font-weight: 700;
     margin-bottom: 12px;
 }
 
-.section-header p {
-    font-family: var(--font-sans);
+.services-main .section-header p {
     font-size: 0.95rem;
-    color: #334155;
+    color: var(--hero-subtitle-color);
     max-width: 700px;
     margin: 0 auto;
     line-height: 1.5;
@@ -52,7 +50,7 @@
     background-color: var(--color-white);
     border-radius: 12px;
     padding: 20px;
-    box-shadow: 0 4px 12px rgba(12, 26, 48, 0.05);
+    box-shadow: var(--shadow-service-card);
     border: 1px solid var(--border-soft);
     display: flex;
     flex-direction: column;
@@ -79,28 +77,26 @@
 }
 
 .service-details h3 {
-    font-family: var(--font-serif);
     font-size: 1.25rem;
     color: var(--hero-title-color);
     margin-bottom: 6px;
 }
 
 .service-desc {
-    font-family: var(--font-sans);
     font-size: 0.9rem;
-    color: #1e293b; /* High contrast readable dark text */
+    color: var(--color-text);
     line-height: 1.5;
     margin-bottom: 8px;
 }
 
-.read-more {
+.service-details .read-more {
     font-size: 0.85rem;
     color: var(--color-accent);
     text-decoration: none;
     font-weight: 600;
 }
 
-.read-more:hover {
+.service-details .read-more:hover {
     text-decoration: underline;
 }
 
@@ -144,7 +140,7 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(12, 26, 48, 0.6);
+    background: var(--overlay-modal);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -167,7 +163,7 @@
     border-radius: 16px;
     padding: 24px;
     position: relative;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    box-shadow: var(--shadow-modal);
 }
 
 .close-btn {
@@ -182,14 +178,13 @@
 }
 
 .modal-header h3 {
-    font-family: var(--font-serif);
     color: var(--hero-title-color);
     margin-bottom: 4px;
 }
 
 .modal-header p {
     font-size: 0.85rem;
-    color: #64748b;
+    color: var(--color-slate);
     margin-bottom: 14px;
 }
 
@@ -219,7 +214,6 @@
     padding: 10px;
     border: 1px solid var(--border-soft);
     border-radius: 8px;
-    font-family: var(--font-sans);
 }
 
 .time-slots-container h4 {
@@ -249,18 +243,18 @@
 
 .slot-card.available {
     border-color: var(--secondary);
-    background: #f0fdf4;
-    color: #166534;
+    background: var(--color-success-bg);
+    color: var(--color-success-text);
 }
 
 .slot-card.available:hover {
-    background: #dcfce7;
+    background: var(--color-success-bg-hover);
 }
 
 .slot-card.booked {
-    background: #f1f5f9;
-    color: #94a3b8;
-    border-color: #cbd5e1;
+    background: var(--color-disabled-bg);
+    color: var(--color-muted);
+    border-color: var(--border-soft);
     cursor: not-allowed;
 }
 
