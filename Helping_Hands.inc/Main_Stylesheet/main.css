@@ -35,8 +35,8 @@
   --color-input-bg: #eef4f8;
   --color-input-placeholder: #728299;
 
-  --hero-title-color: #1a365d;
-  --hero-subtitle-color: #334155;
+  --hero-title-color: var(--color-primary-hover);
+  --hero-subtitle-color: var(--color-primary);
   --hero-overlay-mobile: rgba(255, 255, 255, 0.85);
 
   --color-text: #1e293b;

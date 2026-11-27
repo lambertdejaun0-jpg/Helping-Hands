@@ -117,6 +117,7 @@
 
 .book-btn {
     min-height: 40px;
+    flex-shrink: 0;
     padding: 9px 16px;
     border: 1px solid var(--color-primary);
     border-radius: var(--radius-btn);
@@ -124,6 +125,7 @@
     color: var(--color-white);
     font-size: var(--fs-small);
     font-weight: 600;
+    white-space: nowrap;
     cursor: pointer;
     transition: background-color var(--transition-default);
 }

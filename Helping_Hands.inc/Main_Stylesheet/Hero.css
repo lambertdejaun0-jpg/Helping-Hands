@@ -43,7 +43,7 @@
 .hero-title {
       font-size: 2.6rem; /* Scaled up for mobile */
       font-weight: 800;
-      color: var(--color-primary-hover); /* Deep rich blue */
+      color: var(--hero-title-color);
       line-height: 1.15;
       margin-bottom: 16px;
       letter-spacing: -0.5px;
@@ -55,7 +55,7 @@
       text-align: center;
       font-size: 1.15rem;
       font-weight: 700;
-      color: var(--color-primary); /* Medium brand blue */
+      color: var(--hero-subtitle-color);
       line-height: 1.4;
       margin-bottom: 28px;
       overflow-wrap: break-word;
