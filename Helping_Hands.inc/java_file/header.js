@@ -1,13 +1,8 @@
 
 document.addEventListener("siteComponentsLoaded", () => {
-/* =================================
-   HEADER NAVIGATION
-================================= */
-
 const menuToggle = document.getElementById("menu_open");
 const mainNav = document.getElementById("main_navigation");
 
-// Toggle the mobile/tablet navigation menu
 if (menuToggle && mainNav) {
     menuToggle.addEventListener("click", () => {
         const isOpen = mainNav.classList.toggle("open");
@@ -19,7 +14,6 @@ if (menuToggle && mainNav) {
         );
     });
 
-    // Close the menu after selecting a link
     mainNav.addEventListener("click", (event) => {
         if (event.target.closest("a")) {
             mainNav.classList.remove("open");
@@ -28,7 +22,6 @@ if (menuToggle && mainNav) {
         }
     });
 
-    // Close the menu when clicking outside it
     document.addEventListener("click", (event) => {
         if (
             !mainNav.contains(event.target) &&
@@ -42,11 +35,6 @@ if (menuToggle && mainNav) {
 }
 
 
-/* =================================
-   LOGIN / SIGNUP MODAL
-================================= */
-
-// Get the modal elements from the HTML
 const authTrigger = document.getElementById("auth_trigger");
 const authModal = document.getElementById("auth_modal");
 const closeModal = document.getElementById("close_modal");
@@ -61,7 +49,6 @@ const submitButton = document.querySelector(".submit_btn");
 let isSignUpMode = true;
 
 
-// Switch between signup and login modes
 function setAuthMode(isSignUp) {
     isSignUpMode = isSignUp;
 
@@ -102,7 +89,6 @@ function setAuthMode(isSignUp) {
 }
 
 
-// Open the login/signup modal
 function openAuthModal(isSignUp) {
     if (!authModal) return;
 
@@ -118,6 +104,7 @@ if (authForm) {
     authForm.addEventListener("submit", async (event) => {
         event.preventDefault();
         const status = document.getElementById("auth_status");
+        const submitLabel = submitButton.textContent;
         const formData = new FormData(authForm);
         const payload = {
             action: isSignUpMode ? "signup" : "login",
@@ -129,6 +116,7 @@ if (authForm) {
             status.textContent = isSignUpMode ? "Creating your account..." : "Signing in...";
             status.className = "profile-status";
         }
+        submitButton.disabled = true;
 
         try {
             const response = await fetch("../php_files/auth_api.php", {
@@ -137,7 +125,21 @@ if (authForm) {
                 credentials: "same-origin",
                 body: JSON.stringify(payload)
             });
-            const data = await response.json();
+
+            const responseText = await response.text();
+            let data;
+            try {
+                data = JSON.parse(responseText);
+            } catch {
+                const detail = responseText.trim()
+                    ? "The authentication server returned a non-JSON response."
+                    : "The authentication server returned an empty response.";
+                const hint = response.status === 405
+                    ? "The web host is rejecting the POST request."
+                    : "Check that the site is running through a PHP-enabled web server.";
+                throw new Error(`${detail} ${hint} Review the PHP error log. (HTTP ${response.status})`);
+            }
+
             if (!response.ok || !data.success) {
                 throw new Error(data.error || "Authentication failed. Please try again.");
             }
@@ -148,12 +150,14 @@ if (authForm) {
                 status.textContent = error.message || "Unable to connect. Please try again.";
                 status.className = "profile-status error";
             }
+        } finally {
+            submitButton.disabled = false;
+            submitButton.textContent = submitLabel;
         }
     });
 }
 
 
-// Close the login/signup modal
 function closeAuthModal() {
     if (!authModal) return;
 
@@ -161,7 +165,6 @@ function closeAuthModal() {
 }
 
 
-// Combined login / signup button
 if (authTrigger) {
     authTrigger.addEventListener("click", () => {
         openAuthModal(true);
@@ -169,13 +172,11 @@ if (authTrigger) {
 }
 
 
-// Close button inside the modal
 if (closeModal) {
     closeModal.addEventListener("click", closeAuthModal);
 }
 
 
-// Close the modal when clicking outside its content
 if (authModal) {
     authModal.addEventListener("click", (event) => {
         if (event.target === authModal) {
@@ -185,7 +186,6 @@ if (authModal) {
 }
 
 
-// Switch between login and signup
 if (toggleLink) {
     toggleLink.addEventListener("click", (event) => {
         event.preventDefault();
@@ -194,11 +194,6 @@ if (toggleLink) {
 }
 
 
-/* =================================
-   KEYBOARD ACCESSIBILITY
-================================= */
-
-// Close the modal and navigation with Escape
 document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
         closeAuthModal();

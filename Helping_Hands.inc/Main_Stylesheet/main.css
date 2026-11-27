@@ -192,10 +192,90 @@ textarea {
   outline-offset: 3px;
 }
 
+:is(
+  .auth_button,
+  .submit_btn,
+  .book-btn,
+  .booking-cancel-btn,
+  .profile-btn,
+  .profile-upload-btn,
+  .subscribe-form button,
+  .hero .btn-primary,
+  .linktree-btn
+) {
+  transition:
+    transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 180ms ease,
+    background-color var(--transition-default),
+    border-color var(--transition-default),
+    color var(--transition-default);
+}
+
+:is(
+  .auth_button,
+  .submit_btn,
+  .book-btn,
+  .booking-cancel-btn,
+  .profile-btn,
+  .profile-upload-btn,
+  .subscribe-form button,
+  .hero .btn-primary,
+  .linktree-btn
+):active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+:is(
+  .auth_button,
+  .submit_btn,
+  .book-btn,
+  .booking-cancel-btn,
+  .profile-btn,
+  .profile-upload-btn,
+  .subscribe-form button,
+  .hero .btn-primary,
+  .linktree-btn
+):hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-soft);
+}
+
+input,
+select,
+textarea {
+  transition:
+    border-color var(--transition-default),
+    box-shadow var(--transition-default);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgb(24 119 242 / 14%);
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes overlay-appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    animation-delay: 0.01ms !important;
   }
 }

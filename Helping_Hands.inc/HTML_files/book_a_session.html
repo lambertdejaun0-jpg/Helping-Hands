@@ -5,29 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Helping Hands Inc. - Our Services & Booking</title>
     
-    <!-- Main stylesheet imports the shared and page-specific styles. -->
     <link rel="stylesheet" href="../Main_Stylesheet/main.css">
 </head>
 <body>
 
-    <!-- Header Placeholder -->
     <div id="header_placeholder"></div>
 
-    <!-- Main Services Section -->
     <main id="book_session" class="services-main">
         <section class="services-section">
             <div class="container">
                 
-                <!-- Section Header -->
                 <div class="section-header">
                     <h2>Our Services</h2>
                     <p>We provide a wide variety of services to help and provide for your need, our team is here to assist you in all of your mental needs and help to emotionally comfort you and support you.</p>
                 </div>
 
-                <!-- Services List (Mobile First) -->
                 <div class="services-list">
                     
-                    <!-- Service 1 -->
                     <div class="service-card">
                         <div class="service-img">
                             <img src="../Media/single_parents.jpg" alt="Single Parents Support">
@@ -43,7 +37,6 @@
                         </div>
                     </div>
 
-                    <!-- Service 2 -->
                     <div class="service-card">
                         <div class="service-img">
                             <img src="../Media/educational_career.jpg" alt="Educational and Career Support">
@@ -59,7 +52,6 @@
                         </div>
                     </div>
 
-                    <!-- Service 3 -->
                     <div class="service-card">
                         <div class="service-img">
                             <img src="../Media/health_wellness.jpg" alt="Health and Wellness Support">
@@ -75,7 +67,6 @@
                         </div>
                     </div>
 
-                    <!-- Service 4 -->
                     <div class="service-card">
                         <div class="service-img">
                             <img src="../Media/prenatal.jpg" alt="Pre-natal and Postpartum Counselling">
@@ -105,38 +96,24 @@
             </div>
 
             <form id="booking_form">
-                <fieldset class="meeting-options">
-                    <legend>How would you like to meet?</legend>
-                    <label class="meeting-option">
-                        <input type="radio" name="meeting_type" value="zoom" required>
-                        Online via Zoom
-                    </label>
-                    <label class="meeting-option">
-                        <input type="radio" name="meeting_type" value="in_person" required>
-                        In person
-                    </label>
-                </fieldset>
-
                 <p class="booking-format-help">
-                    For Zoom sessions, we&rsquo;ll email a sample booking confirmation to you.
-                    Your actual meeting link will be sent separately after your session is scheduled.
+                    Sessions are held online via Zoom. We&rsquo;ll email a confirmation to you,
+                    then send your Zoom link after your session time is arranged.
                 </p>
 
-                <div id="zoom_email_group" class="booking-email-group" hidden>
-                    <label for="zoom_email">Email address for your Zoom information</label>
-                    <input type="email" id="zoom_email" name="contact_email" maxlength="150" autocomplete="email">
+                <div id="zoom_email_group" class="booking-email-group">
+                    <label for="zoom_email">Email address for your booking confirmation</label>
+                    <input type="email" id="zoom_email" name="contact_email" maxlength="150" autocomplete="email" required>
                 </div>
 
                 <p id="booking_status" class="profile-status" role="status" aria-live="polite"></p>
-                <button type="submit" class="book-btn booking-submit-btn">Send Booking Request</button>
+                <button type="submit" class="book-btn booking-submit-btn">Confirm Booking</button>
             </form>
         </div>
     </div>
 
-    <!-- Footer Placeholder -->
     <div id="footer_placeholder"></div>
 
-    <!-- JavaScript Files -->
     <script src="../java_file/header.js" defer></script>
     <script src="../java_file/connect.js" defer></script>
     <script src="../java_file/booking.js" defer></script>

@@ -27,9 +27,14 @@
                     <button type="button" id="profile_login_btn" class="profile-btn">Log In</button>
                 </div>
 
+                <div id="profile_error" class="profile-card profile-empty" hidden>
+                    <h3>Profile unavailable</h3>
+                    <p id="profile_error_message" class="profile-status" role="status" aria-live="polite"></p>
+                    <button type="button" id="profile_retry_btn" class="profile-btn">Try Again</button>
+                </div>
+
                 <div id="profile_content" class="profile-grid" hidden>
 
-                    <!-- Left Summary Card -->
                     <div class="profile-card profile-summary">
                         <div class="profile-avatar-wrap">
                             <div class="profile-avatar" id="profile_avatar" aria-hidden="true">?</div>
@@ -60,10 +65,8 @@
                         <button type="button" id="logout_btn" class="profile-link-btn">Log Out</button>
                     </div>
 
-                    <!-- Right Stack -->
                     <div class="profile-stack">
 
-                        <!-- Personal Details & Email -->
                         <div class="profile-card">
                             <h3>Personal Details</h3>
                             <form id="profile_form" novalidate>
@@ -84,7 +87,6 @@
                             </form>
                         </div>
 
-                        <!-- My Bookings -->
                         <div class="profile-card">
                             <div class="bookings-header">
                                 <h3>My Bookings</h3>
@@ -96,21 +98,9 @@
                             <p class="profile-status" id="bookings_status" role="status" aria-live="polite"></p>
                         </div>
 
-                        <!-- Change Password -->
                         <div class="profile-card">
-                            <h3>Change Password</h3>
-                            <form id="password_form" novalidate>
-                                <div class="profile-field">
-                                    <label for="current_password">Current Password</label>
-                                    <input type="password" id="current_password" autocomplete="current-password" required>
-                                </div>
-                                <div class="profile-field">
-                                    <label for="new_password">New Password</label>
-                                    <input type="password" id="new_password" autocomplete="new-password" minlength="8" required>
-                                </div>
-                                <button type="submit" class="profile-btn">Update Password</button>
-                                <p class="profile-status" id="password_status" role="status" aria-live="polite"></p>
-                            </form>
+                            <h3>Account Security</h3>
+                            <button type="button" id="reset_password_btn" class="profile-btn">Reset Password</button>
                         </div>
 
                     </div>
@@ -119,6 +109,25 @@
             </div>
         </section>
     </main>
+
+    <dialog id="password_dialog" class="profile-dialog" aria-labelledby="password_dialog_title">
+        <div class="profile-dialog-content">
+            <button type="button" id="close_password_dialog" class="profile-dialog-close" aria-label="Close password reset">&times;</button>
+            <h2 id="password_dialog_title">Reset Password</h2>
+            <form id="password_form" novalidate>
+                <div class="profile-field">
+                    <label for="current_password">Current Password</label>
+                    <input type="password" id="current_password" autocomplete="current-password" required>
+                </div>
+                <div class="profile-field">
+                    <label for="new_password">New Password</label>
+                    <input type="password" id="new_password" autocomplete="new-password" minlength="8" required>
+                </div>
+                <button type="submit" class="profile-btn">Update Password</button>
+                <p class="profile-status" id="password_status" role="status" aria-live="polite"></p>
+            </form>
+        </div>
+    </dialog>
 
     <div id="footer_placeholder"></div>
 

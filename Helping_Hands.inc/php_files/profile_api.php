@@ -1,5 +1,4 @@
 <?php
-// Profile API for the session-authenticated account.
 require_once __DIR__ . '/storage.php';
 
 $requestBody = file_get_contents('php://input');
@@ -50,21 +49,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $action === 'create_booking') {
         'Pre-natal and Postpartum Counselling'
     ];
     $service = trim($input['service'] ?? '');
-    $meetingType = $input['meeting_type'] ?? '';
+    $meetingType = 'zoom';
     $contactEmail = trim($input['contact_email'] ?? '');
 
     if (!in_array($service, $services, true)) {
-        jsonResponse(false, 'Please choose a valid service.');
+        jsonResponse(false, 'Please choose a valid service.', [], 400);
     }
-    if (!in_array($meetingType, ['zoom', 'in_person'], true)) {
-        jsonResponse(false, 'Please choose an online Zoom or in-person session.');
+    if (isset($input['meeting_type']) && $input['meeting_type'] !== 'zoom') {
+        jsonResponse(false, 'Only online Zoom sessions can be booked.', [], 400);
     }
-    if ($meetingType === 'zoom') {
-        if (!filter_var($contactEmail, FILTER_VALIDATE_EMAIL) || strlen($contactEmail) > 150) {
-            jsonResponse(false, 'Please enter a valid email address for your Zoom confirmation.');
-        }
-    } else {
-        $contactEmail = $currentUser['email'];
+    if (!filter_var($contactEmail, FILTER_VALIDATE_EMAIL) || strlen($contactEmail) > 150) {
+        jsonResponse(false, 'Please enter a valid email address for your booking confirmation.', [], 400);
     }
 
     $booking = [
@@ -85,28 +80,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $action === 'create_booking') {
     }
 
     $emailSent = false;
-    if ($meetingType === 'zoom') {
-        $sender = getenv('BOOKING_FROM_EMAIL') ?: '';
-        if ($sender !== '' && filter_var($sender, FILTER_VALIDATE_EMAIL)) {
-            $subject = 'Helping Hands booking request received';
-            $body = implode("\n", [
-                'Hello ' . (($currentUser['full_name'] ?? '') ?: 'there') . ',',
-                '',
-                'We received your request for: ' . $service,
-                'Session type: Online (Zoom)',
-                'Booking reference: ' . $booking['id'],
-                '',
-                'This is a sample confirmation. Your Zoom link and session time will be sent separately once your appointment is scheduled.',
-                '',
-                'Helping Hands Inc.'
-            ]);
-            $emailSent = mail(
-                $contactEmail,
-                $subject,
-                $body,
-                'From: ' . $sender . "\r\n" . 'Content-Type: text/plain; charset=UTF-8'
-            );
-        }
+    $sender = getenv('BOOKING_FROM_EMAIL') ?: '';
+    if ($sender !== '' && filter_var($sender, FILTER_VALIDATE_EMAIL)) {
+        $subject = 'Helping Hands online session booking confirmation';
+        $body = implode("\n", [
+            'Hello ' . (($currentUser['full_name'] ?? '') ?: 'there') . ',',
+            '',
+            'Your online session booking request is confirmed.',
+            'Service: ' . $service,
+            'Session type: Online via Zoom',
+            'Booking reference: ' . $booking['id'],
+            '',
+            'Our team will contact you to arrange your session date and time. Your Zoom meeting link will be sent once the appointment is scheduled.',
+            '',
+            'Helping Hands Inc.'
+        ]);
+        $emailSent = mail(
+            $contactEmail,
+            $subject,
+            $body,
+            'From: ' . $sender . "\r\n" . 'Content-Type: text/plain; charset=UTF-8'
+        );
+    } else {
+        error_log('BOOKING_FROM_EMAIL is missing or invalid; booking confirmation email was not sent.');
     }
 
     jsonResponse(true, 'Your booking request was saved.', [
@@ -119,7 +115,6 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     jsonResponse(false, 'Method not allowed.', [], 405);
 }
 
-// 1. Update full name, email, and phone
 if ($action === 'update_details') {
     $fullName = trim($input['full_name'] ?? '');
     $email = trim($input['email'] ?? '');
@@ -135,7 +130,6 @@ if ($action === 'update_details') {
         jsonResponse(false, 'Phone number is too long.');
     }
 
-    // Make sure another account isn't already using this email
     foreach ($users as $i => $u) {
         if ($i !== $userIndex && strcasecmp($u['email'] ?? '', $email) === 0) {
             jsonResponse(false, 'That email address is already in use by another account.');
@@ -151,7 +145,6 @@ if ($action === 'update_details') {
         jsonResponse(false, 'Could not save profile changes.', [], 500);
     }
 
-    // Keep bookings linked if email changed
     if (strcasecmp($oldEmail, $email) !== 0) {
         $_SESSION['user_email'] = $email;
         $bookings = readJsonStore('bookings.json');
@@ -171,14 +164,13 @@ if ($action === 'update_details') {
     jsonResponse(true, 'Profile details updated.', ['user' => $safeUser]);
 }
 
-// 2. Upload profile picture
 if ($action === 'upload_avatar') {
     if (!isset($_FILES['avatar']) || $_FILES['avatar']['error'] !== UPLOAD_ERR_OK) {
         jsonResponse(false, 'Please choose a valid image file to upload.');
     }
 
     $file = $_FILES['avatar'];
-    $maxBytes = 2 * 1024 * 1024; // 2 MB limit
+    $maxBytes = 2 * 1024 * 1024;
     if ($file['size'] > $maxBytes) {
         jsonResponse(false, 'Image must be 2 MB or smaller.');
     }
@@ -200,7 +192,6 @@ if ($action === 'upload_avatar') {
     $fileName = 'avatar_' . $safeKey . '.' . $ext;
     $destPath = getAvatarsDir() . '/' . $fileName;
 
-    // Remove older avatar variants for this user if extension changed
     foreach ($allowed as $oldExt) {
         $oldCandidate = getAvatarsDir() . '/avatar_' . $safeKey . '.' . $oldExt;
         if (file_exists($oldCandidate) && $oldCandidate !== $destPath) {
@@ -222,7 +213,6 @@ if ($action === 'upload_avatar') {
     jsonResponse(true, 'Profile picture updated.', ['avatar' => $publicAvatarUrl]);
 }
 
-// 3. Remove profile picture
 if ($action === 'remove_avatar') {
     $safeKey = preg_replace('/[^a-zA-Z0-9_-]/', '_', $currentUser['id'] ?? md5($currentUser['email']));
     foreach (['jpg', 'png', 'webp'] as $ext) {
@@ -240,7 +230,6 @@ if ($action === 'remove_avatar') {
     jsonResponse(true, 'Profile picture removed.', ['avatar' => '']);
 }
 
-// 4. Change password
 if ($action === 'change_password') {
     $currentPass = $input['current_password'] ?? '';
     $newPass = $input['new_password'] ?? '';
@@ -262,7 +251,6 @@ if ($action === 'change_password') {
     jsonResponse(true, 'Password updated successfully.');
 }
 
-// 5. Cancel a booking belonging to the logged-in user
 if ($action === 'cancel_booking') {
     $bookingId = trim($input['booking_id'] ?? '');
 

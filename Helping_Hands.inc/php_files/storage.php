@@ -1,6 +1,4 @@
 <?php
-// PHP/storage.php
-
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
@@ -78,7 +76,6 @@ function writeJsonStore($filename, array $data) {
         return false;
     }
 
-    // Exclusive lock prevents two requests from corrupting the JSON file at once
     if (!flock($handle, LOCK_EX)) {
         fclose($handle);
         return false;

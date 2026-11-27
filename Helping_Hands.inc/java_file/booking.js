@@ -32,21 +32,12 @@ document.addEventListener("DOMContentLoaded", () => {
             title.textContent = `Book: ${selectedService}`;
             description.textContent = card?.querySelector(".service-desc")?.textContent.trim() || "";
             form.reset();
-            emailGroup.hidden = true;
-            emailInput.required = false;
+            emailGroup.hidden = false;
+            emailInput.required = true;
             setStatus("");
             modal.classList.add("active");
             modal.setAttribute("aria-hidden", "false");
-            modal.querySelector('input[name="meeting_type"]')?.focus();
-        });
-    });
-
-    form.querySelectorAll('input[name="meeting_type"]').forEach((input) => {
-        input.addEventListener("change", () => {
-            const needsEmail = form.querySelector('input[name="meeting_type"]:checked')?.value === "zoom";
-            emailGroup.hidden = !needsEmail;
-            emailInput.required = needsEmail;
-            if (needsEmail) emailInput.focus();
+            emailInput.focus();
         });
     });
 
@@ -65,9 +56,9 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        const meetingType = form.querySelector('input[name="meeting_type"]:checked')?.value;
-        if (!meetingType) {
-            setStatus("Choose online via Zoom or in person.", "error");
+        const contactEmail = emailInput.value.trim();
+        if (!emailInput.validity.valid || !contactEmail) {
+            emailInput.reportValidity();
             return;
         }
 
@@ -82,11 +73,22 @@ document.addEventListener("DOMContentLoaded", () => {
                 body: JSON.stringify({
                     action: "create_booking",
                     service: selectedService,
-                    meeting_type: meetingType,
-                    contact_email: meetingType === "zoom" ? emailInput.value.trim() : ""
+                    meeting_type: "zoom",
+                    contact_email: contactEmail
                 })
             });
-            const data = await response.json();
+            const responseText = await response.text();
+            let data;
+            try {
+                data = JSON.parse(responseText);
+            } catch {
+                const detail = responseText.trim()
+                    ? "The server returned a non-JSON response."
+                    : "The server returned an empty response.";
+                throw new Error(
+                    `${detail} Check that the site is running through a PHP-enabled web server and review its PHP error log. (HTTP ${response.status})`
+                );
+            }
 
             if (response.status === 401) {
                 setStatus("Please log in before booking. Sign in, then submit your request again.", "error");
@@ -97,16 +99,14 @@ document.addEventListener("DOMContentLoaded", () => {
                 throw new Error(data.error || "Could not save your booking. Please try again.");
             }
 
-            if (meetingType === "zoom" && !data.email_sent) {
-                setStatus("Your booking request was saved, but the sample email could not be sent. Please contact us to confirm your email.", "error");
-            } else if (meetingType === "zoom") {
-                setStatus("Your booking request was saved and a sample confirmation email was sent. Your Zoom link will follow after the session is scheduled.", "success");
+            if (!data.email_sent) {
+                setStatus("Your booking was saved, but we couldn’t send the confirmation email. Please contact us to confirm your booking.", "error");
             } else {
-                setStatus("Your in-person booking request was saved. We will contact you to arrange a time.", "success");
+                setStatus("Your online booking is confirmed. A confirmation email was sent; your Zoom link will follow after your session time is arranged.", "success");
             }
             form.reset();
-            emailGroup.hidden = true;
-            emailInput.required = false;
+            emailGroup.hidden = false;
+            emailInput.required = true;
         } catch (error) {
             setStatus(error.message || "Unable to submit your booking. Please try again.", "error");
         } finally {

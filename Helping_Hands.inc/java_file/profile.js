@@ -1,10 +1,12 @@
-// java_file/profile.js
 document.addEventListener("DOMContentLoaded", () => {
     const API_URL = "../php_files/profile_api.php";
 
     const signedOutBox = document.getElementById("profile_signed_out");
     const contentGrid = document.getElementById("profile_content");
     const loginBtn = document.getElementById("profile_login_btn");
+    const retryBtn = document.getElementById("profile_retry_btn");
+    const errorBox = document.getElementById("profile_error");
+    const errorMessage = document.getElementById("profile_error_message");
     const logoutBtn = document.getElementById("logout_btn");
     const loadStatus = document.getElementById("profile_load_status");
 
@@ -29,6 +31,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const bookingsStatus = document.getElementById("bookings_status");
 
     const passwordForm = document.getElementById("password_form");
+    const resetPasswordBtn = document.getElementById("reset_password_btn");
+    const passwordDialog = document.getElementById("password_dialog");
+    const closePasswordDialogBtn = document.getElementById("close_password_dialog");
     const currentPassInput = document.getElementById("current_password");
     const newPassInput = document.getElementById("new_password");
     const passwordStatus = document.getElementById("password_status");
@@ -37,6 +42,26 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!el) return;
         el.textContent = message;
         el.className = "profile-status" + (type ? ` ${type}` : "");
+    }
+
+    async function requestApi(url, options = {}) {
+        const response = await fetch(url, options);
+        const responseText = await response.text();
+        let data;
+
+        try {
+            data = JSON.parse(responseText);
+        } catch {
+            const detail = responseText.trim()
+                ? "The profile server returned a non-JSON response."
+                : "The profile server returned an empty response.";
+            const hint = response.status === 405
+                ? "The web host is rejecting this request method."
+                : "Check that the site is running through a PHP-enabled web server.";
+            throw new Error(`${detail} ${hint} Review the PHP error log. (HTTP ${response.status})`);
+        }
+
+        return { response, data };
     }
 
     function getInitials(name, email) {
@@ -113,6 +138,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function populateProfile(user, bookings) {
         signedOutBox.hidden = true;
+        errorBox.hidden = true;
         contentGrid.hidden = false;
 
         renderAvatar(user);
@@ -129,29 +155,29 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     async function loadProfile() {
-        setStatus(loadStatus, "Loading profile...");
+        signedOutBox.hidden = true;
+        errorBox.hidden = true;
+        contentGrid.hidden = true;
         try {
-            const res = await fetch(`${API_URL}?action=get`, { credentials: "same-origin" });
+            const { response: res, data } = await requestApi(`${API_URL}?action=get`, {
+                credentials: "same-origin"
+            });
             if (res.status === 401) {
                 signedOutBox.hidden = false;
-                contentGrid.hidden = true;
                 setStatus(loadStatus, "Please log in to view your account.", "");
                 return;
             }
-            const data = await res.json();
             if (!res.ok || !data.success) {
                 throw new Error(data.error || "Could not load your profile.");
             }
             populateProfile(data.user, data.bookings || []);
             setStatus(loadStatus, "");
         } catch (err) {
-            signedOutBox.hidden = false;
-            contentGrid.hidden = true;
-            setStatus(loadStatus, err.message || "Unable to load your profile. Please try again.", "error");
+            errorBox.hidden = false;
+            errorMessage.textContent = err.message || "Unable to load your profile. Please try again.";
         }
     }
 
-    // Login / Logout triggers
     loginBtn?.addEventListener("click", () => {
         if (typeof window.openAuthModal === "function") {
             window.openAuthModal("login");
@@ -160,15 +186,29 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
+    retryBtn?.addEventListener("click", loadProfile);
+
+    resetPasswordBtn?.addEventListener("click", () => {
+        passwordForm.reset();
+        setStatus(passwordStatus, "");
+        passwordDialog.showModal();
+        currentPassInput.focus();
+    });
+
+    closePasswordDialogBtn?.addEventListener("click", () => passwordDialog.close());
+
+    passwordDialog?.addEventListener("click", (event) => {
+        if (event.target === passwordDialog) passwordDialog.close();
+    });
+
     logoutBtn?.addEventListener("click", async () => {
         try {
-            const res = await fetch(API_URL, {
+            const { response: res, data } = await requestApi(API_URL, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 credentials: "same-origin",
                 body: JSON.stringify({ action: "logout" })
             });
-            const data = await res.json();
             if (!res.ok || !data.success) {
                 throw new Error(data.error || "Could not log out.");
             }
@@ -178,7 +218,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // Avatar upload
     uploadAvatarBtn?.addEventListener("click", () => avatarInput.click());
 
     avatarInput?.addEventListener("change", async () => {
@@ -191,12 +230,11 @@ document.addEventListener("DOMContentLoaded", () => {
         formData.append("avatar", file);
 
         try {
-            const res = await fetch(API_URL, {
+            const { response: res, data } = await requestApi(API_URL, {
                 method: "POST",
                 body: formData,
                 credentials: "same-origin"
             });
-            const data = await res.json();
             if (!res.ok || !data.success) {
                 setStatus(avatarStatus, data.error || "Upload failed.", "error");
                 return;
@@ -204,25 +242,23 @@ document.addEventListener("DOMContentLoaded", () => {
             renderAvatar({ avatar: data.avatar, full_name: nameInput.value, email: emailInput.value });
             setStatus(avatarStatus, data.message, "success");
         } catch (err) {
-            setStatus(avatarStatus, "Network error while uploading.", "error");
+            setStatus(avatarStatus, err.message || "Network error while uploading.", "error");
         } finally {
             avatarInput.value = "";
         }
     });
 
-    // Remove avatar
     removeAvatarBtn?.addEventListener("click", async () => {
         setStatus(avatarStatus, "Removing photo...");
         const formData = new FormData();
         formData.append("action", "remove_avatar");
 
         try {
-            const res = await fetch(API_URL, {
+            const { response: res, data } = await requestApi(API_URL, {
                 method: "POST",
                 body: formData,
                 credentials: "same-origin"
             });
-            const data = await res.json();
             if (!res.ok || !data.success) {
                 setStatus(avatarStatus, data.error || "Could not remove photo.", "error");
                 return;
@@ -230,17 +266,16 @@ document.addEventListener("DOMContentLoaded", () => {
             renderAvatar({ avatar: "", full_name: nameInput.value, email: emailInput.value });
             setStatus(avatarStatus, data.message, "success");
         } catch (err) {
-            setStatus(avatarStatus, "Network error.", "error");
+            setStatus(avatarStatus, err.message || "Network error.", "error");
         }
     });
 
-    // Save personal details & email
     profileForm?.addEventListener("submit", async (e) => {
         e.preventDefault();
         setStatus(profileStatus, "Saving changes...");
 
         try {
-            const res = await fetch(API_URL, {
+            const { response: res, data } = await requestApi(API_URL, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 credentials: "same-origin",
@@ -251,7 +286,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     phone: phoneInput.value.trim()
                 })
             });
-            const data = await res.json();
             if (!res.ok || !data.success) {
                 setStatus(profileStatus, data.error || "Could not update profile.", "error");
                 return;
@@ -260,11 +294,10 @@ document.addEventListener("DOMContentLoaded", () => {
             await loadProfile();
             setStatus(profileStatus, data.message, "success");
         } catch (err) {
-            setStatus(profileStatus, "Network error while saving.", "error");
+            setStatus(profileStatus, err.message || "Network error while saving.", "error");
         }
     });
 
-    // Cancel booking
     bookingsListEl?.addEventListener("click", async (e) => {
         const btn = e.target.closest("[data-cancel-id]");
         if (!btn) return;
@@ -273,7 +306,7 @@ document.addEventListener("DOMContentLoaded", () => {
         setStatus(bookingsStatus, "Cancelling booking...");
 
         try {
-            const res = await fetch(API_URL, {
+            const { response: res, data } = await requestApi(API_URL, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 credentials: "same-origin",
@@ -282,7 +315,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     booking_id: bookingId
                 })
             });
-            const data = await res.json();
             if (!res.ok || !data.success) {
                 setStatus(bookingsStatus, data.error || "Could not cancel booking.", "error");
                 return;
@@ -290,17 +322,16 @@ document.addEventListener("DOMContentLoaded", () => {
             setStatus(bookingsStatus, data.message, "success");
             loadProfile();
         } catch (err) {
-            setStatus(bookingsStatus, "Network error.", "error");
+            setStatus(bookingsStatus, err.message || "Network error.", "error");
         }
     });
 
-    // Change password
     passwordForm?.addEventListener("submit", async (e) => {
         e.preventDefault();
         setStatus(passwordStatus, "Updating password...");
 
         try {
-            const res = await fetch(API_URL, {
+            const { response: res, data } = await requestApi(API_URL, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 credentials: "same-origin",
@@ -310,7 +341,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     new_password: newPassInput.value
                 })
             });
-            const data = await res.json();
             if (!res.ok || !data.success) {
                 setStatus(passwordStatus, data.error || "Could not update password.", "error");
                 return;
@@ -318,7 +348,7 @@ document.addEventListener("DOMContentLoaded", () => {
             passwordForm.reset();
             setStatus(passwordStatus, data.message, "success");
         } catch (err) {
-            setStatus(passwordStatus, "Network error.", "error");
+            setStatus(passwordStatus, err.message || "Network error.", "error");
         }
     });
 

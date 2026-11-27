@@ -59,7 +59,6 @@
     font-weight: 700;
 }
 
-/* Contact Grid - Mobile First Stacked */
 .contact-grid {
     display: flex;
     flex-direction: column;
@@ -67,7 +66,6 @@
     text-align: center;
 }
 
-/* Columns */
 .contact-column h3 {
     font-size: 1.5rem;
     color: var(--color-primary);
@@ -86,7 +84,6 @@
     padding-top: 30px;
 }
 
-/* Map Container Styling */
 .map-container {
     margin-top: 18px;
     width: 100%;
@@ -105,7 +102,6 @@
     display: block;
 }
 
-/* Social Links Column Layout */
 .social-links-column {
     margin-top: 15px;
     display: flex;
@@ -153,7 +149,6 @@
     border-radius: 4px;
 }
 
-/* Separate Linktree Button Styles */
 .linktree-container {
     margin-top: 20px;
 }
@@ -183,7 +178,6 @@
     outline-offset: 3px;
 }
 
-/* Desktop & Tablet Adaptations */
 @media (min-width: 768px) {
     .contact-grid {
         flex-direction: row;

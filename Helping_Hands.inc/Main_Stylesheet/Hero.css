@@ -1,12 +1,10 @@
-/*Hero Section 'mobile first adapt'*/
-/* Mobile Gradient Overlay: ensures bold blue text stays clear and readable over light shapes */
 .hero {
     position: relative;
     width: 100%;
     min-height: 520px;
     display: flex;
     align-items: center;
-    justify-content: center; /* Centers the content container horizontally on mobile */
+    justify-content: center;
     background-image: url('../Media/HH_heroimg.png');
     background-size: cover;
     background-position: center center;
@@ -40,8 +38,17 @@
       text-align: center;
       max-width: 100%;
 }
+.hero-content > * {
+      animation: rise-in 650ms both;
+}
+.hero-content > :nth-child(2) {
+      animation-delay: 100ms;
+}
+.hero-content > :nth-child(3) {
+      animation-delay: 180ms;
+}
 .hero-title {
-      font-size: 2.6rem; /* Scaled up for mobile */
+      font-size: 2.6rem;
       font-weight: 800;
       color: var(--hero-title-color);
       line-height: 1.15;
@@ -80,15 +87,12 @@
   transform: translateY(-2px);
 }
 
-/*/////////////////////////////////////////////////////////*/
-
-/*Hero section 'laptop adapt'*/
 @media (min-width: 768px) {
       .hero {
         min-height: 90vh;
         padding: 80px 56px;
         justify-content: flex-start;
-        background-position: right center; /* Shifts focus so people sit on the right */
+        background-position: right center;
       }
       .hero-overlay {
         background: linear-gradient(
@@ -101,10 +105,10 @@
       .hero-content {
         align-items: flex-start;
         text-align: left;
-        max-width: 600px; /* Restricts width to left side graphic frame */
+        max-width: 600px;
       }
       .hero-title {
-        font-size: 3.8rem; /* Large desktop headline */
+        font-size: 3.8rem;
         margin-bottom: 22px;
         text-align: left;
       }
@@ -115,7 +119,6 @@
       }
 }
 
-/*Hero section 'tablet adapt'*/
 @media (min-width: 768px) and (max-width: 1024px) {
     .hero {
       min-height: 600px;
@@ -136,7 +139,6 @@
       padding: 14px 32px;
     }
 }
-/*Smaller screens 'phone adapt'*/
 @media (max-width: 380px) {
     .hero {
       min-height: 460px;
