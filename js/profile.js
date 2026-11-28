@@ -75,7 +75,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function renderAvatar(user) {
         if (user.avatar) {
-            avatarEl.innerHTML = `<img src="${escapeAttr(user.avatar)}" alt="${escapeAttr(user.full_name || "Profile photo")}">`;
+            avatarEl.innerHTML = `<img src="${escapeAttr(user.avatar)}" alt="${escapeAttr(user.full_name || "Profile photo")}" loading="lazy">`;
             removeAvatarBtn.hidden = false;
         } else {
             avatarEl.textContent = getInitials(user.full_name, user.email);
@@ -109,10 +109,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 ? rawStatus
                 : "pending";
             const serviceImages = {
-                "Single Parents Support": "../Media/single_parents_support.png",
-                "Educational and Career Support": "../Media/educational_career_support.png",
-                "Health and Wellness Support": "../Media/health_wellness_support.png",
-                "Pre-natal and Postpartum Counselling": "../Media/prenatal_postpartum_counselling.png"
+                "Single Parents Support": "../../img/single_parents_support.png",
+                "Educational and Career Support": "../../img/educational_career_support.png",
+                "Health and Wellness Support": "../../img/health_wellness_support.png",
+                "Pre-natal and Postpartum Counselling": "../../img/prenatal_postpartum_counselling.png"
             };
             const serviceName = String(b.service || "Session Booking");
             const serviceImage = serviceImages[serviceName];
@@ -125,7 +125,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 <article class="booking-item" data-booking-id="${escapeAttr(b.id)}">
                     ${serviceImage ? `
                         <div class="booking-image">
-                            <img src="${escapeAttr(serviceImage)}" alt="${escapeAttr(serviceName)}">
+                            <img src="${escapeAttr(serviceImage)}" alt="${escapeAttr(serviceName)}" loading="lazy">
                         </div>
                     ` : ""}
                     <div class="booking-body">

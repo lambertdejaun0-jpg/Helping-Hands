@@ -1,4 +1,4 @@
-const componentsDirectory = new URL("../HTML_files/", document.currentScript.src);
+const componentsDirectory = new URL("../Helping_Hands.inc/HTML_files/", document.currentScript.src);
 
 document.addEventListener("DOMContentLoaded", async () => {
     const loadComponent = async (file, placeholderId) => {

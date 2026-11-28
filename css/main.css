@@ -2,12 +2,12 @@
 @import url("Header.css");
 @import url("Hero.css");
 @import url("Footer.css");
-@import url("../Sub_Stylesheet/services.css");
-@import url("../Sub_Stylesheet/how_it_works.css");
-@import url("../Sub_Stylesheet/our_team.css");
-@import url("../Sub_Stylesheet/contact.css");
+@import url("services.css");
+@import url("how_it_works.css");
+@import url("our_team.css");
+@import url("contact.css");
 @import url("profile.css");
-@import url("../Sub_Stylesheet/community.css");
+@import url("community.css");
 
 *,
 *::before,
