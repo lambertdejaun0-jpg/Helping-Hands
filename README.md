@@ -14,10 +14,10 @@ Live Webiste:
 Website Pages.
 
 - Home
-- -Community
-- -Our Team
-- -Profile
-- -Book a Session.
+- Community
+- Our Team
+- Profile
+- Book a Session.
 
   Technologies Used.
 
