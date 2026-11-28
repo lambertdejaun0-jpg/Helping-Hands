@@ -1,8 +1,8 @@
 :root {
-    --menu-button-size: clamp(34px, 4vw, 44px);
-    --menu-bar-width: clamp(20px, 2.55vw, 28px);
-    --menu-bar-height: clamp(2px, 0.28vw, 3px);
-    --menu-bar-gap: clamp(3px, 0.45vw, 5px);
+    --menu-button-size: clamp(46px, 6vw, 54px);
+    --menu-bar-width: clamp(25px, 4vw, 32px);
+    --menu-bar-height: 3px;
+    --menu-bar-gap: 5px;
 }
 
 #site_header {
@@ -86,8 +86,8 @@
 #main_navigation {
     position: absolute;
     top: 100%;
-    right: 0;
-    width: min(100vw, 360px);
+    right: clamp(8px, 2vw, 20px);
+    width: min(92vw, 380px);
     max-height: calc(100vh - 90px);
     overflow-y: auto;
     background: var(--color-white);
@@ -112,10 +112,12 @@
 .nav_list {
     display: flex;
     flex-direction: column;
+    align-items: stretch;
     list-style: none;
     width: 100%;
-    padding: 16px 24px;
-    text-align: left;
+    gap: 4px;
+    padding: 18px clamp(20px, 5vw, 32px);
+    text-align: center;
 }
 .nav_list li {
     display: block;
@@ -127,18 +129,20 @@
 #main_navigation.open .nav_list li:nth-child(3) { animation-delay: 50ms; }
 #main_navigation.open .nav_list li:nth-child(4) { animation-delay: 75ms; }
 #main_navigation.open .nav_list li:nth-child(5) { animation-delay: 100ms; }
+#main_navigation.open .nav_list li:nth-child(6) { animation-delay: 125ms; }
 #main_navigation.open .nav_actions {
     animation: rise-in 300ms 100ms both;
 }
 .nav_link {
     display: block;
     width: 100%;
-    padding: 10px 0;
+    padding: 11px 8px;
     text-decoration: none;
-    font-size: 1.1rem;
+    font-size: clamp(1.05rem, 4vw, 1.2rem);
     color: var(--color-primary);
     font-weight: 300;
     letter-spacing: 0.02em;
+    line-height: 1.35;
     position: relative;
     transition: color var(--transition-default);
     text-decoration: none;
@@ -180,7 +184,7 @@
     flex-direction: column;
     align-items: stretch;
     gap: 12px;
-    padding: 8px 24px 24px;
+    padding: 8px clamp(20px, 5vw, 32px) 24px;
 }
 .nav_actions .auth_button {
     width: 100%;
@@ -348,244 +352,136 @@
     font-size: 1rem;
 }
 
-@media (min-width: 1100px) {
-    #site_header {
-      min-height: 90px;
-      padding: 10px clamp(18px, 2vw, 30px);
-      gap: 20px;
-    }
-    #logo {
-      flex: 0 0 120px;
-      max-width: 120px;
-    }
-    #menu_open {
-      display: none;
-    }
-    #main_navigation {
-      position: static;
-      display: flex;
-      flex: 1 1 auto;
-      min-width: 0;
-      flex-direction: row;
-      align-items: center;
-      justify-content: flex-start;
-      gap: 12px;
-      width: auto;
-      max-width: none;
-      max-height: none;
-      overflow: visible;
-      background: transparent;
-      box-shadow: none;
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-      transform: none;
-      transition: none;
-    }
-    .nav_list {
-      display: flex;
-      flex: 0 1 auto;
-      flex-direction: row;
-      align-items: center;
-      justify-content: flex-start;
-      gap: clamp(8px, 0.8vw, 12px);
-      list-style: none;
-      width: auto;
-      min-width: 0;
-      padding: 0;
-      white-space: nowrap;
-    }
-    .nav_link li {
-      display: block;
-      flex: 0 0 auto
-    }
-    .nav_link {
-      display: block;
-      width: auto;
-      padding: 10px 0;
-      font-size: clamp(1.05rem, 0.85vw, 0.95rem);
-      white-space: nowrap;
-      margin-right: 15px; margin-left: 15px;
-    }
-    .nav_actions {
-      display: flex;
-      flex: 0 0 auto;
-      flex-direction: row;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 8px;
-      padding: 0;
-      margin-left: auto;
-    }
-    .nav_actions .auth_button {
-      width: auto;
-      margin: 0;
-      padding: 8px clamp(22px, 1.8vw, 30px) 8px 14px;
-      font-size: 0.95rem;
-      white-space: nowrap;
-    }
-    .auth_button img {
-      width: 26px;
-      height: 26px;
-    }
-    .profile_nav_link {
-      flex-direction: column;
-      gap: 3px;
-      flex: 0 0 auto;
-      align-self: auto;
-      margin-left: 8px;
-      text-align: center;
-    }
-}
-
-@media (min-width: 768px) and (max-width: 1099px) {
-  #site_header {
-      min-height: 80px;
-      padding: 10px 18px;
-      justify-content: space-between;
-      gap: 12px;
-  }
-  #logo {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex: 0 0 120px;
-      max-width: 120px;
-      padding: 0;
-  }
-  #logo img {
-      display: block;
-      width: 100%;
-      height: auto;
-      object-fit: contain;
-      margin-right: 10px;
-  }
-  #menu_open {
-      display: flex;
-      margin-left: auto;
-      flex: 0 0 var(--menu-button-size);
-  }
-  #main_navigation {
-      position: absolute;
-      top: 100%;
-      right: 0;
-      left: auto;
-      width: min(85vw, 340px);
-      max-height: calc(100vh - 80px);
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      align-items: stretch;
-      background: var(--color-white);
-      box-shadow: var(--shadow-header-strong);
-      padding: 0;
-      gap: 0;
-  }
-  #main_navigation.open {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-      transform: translateY(0) scale(1);
-  }
-  .nav_list {
-      display: flex;
-      flex-direction: column;
-      align-items: stretch;
-      gap: 4px;
-      width: 100%;
-      padding: 16px 24px;
-      white-space: normal;
-  }
-  .nav_link {
-      display: block;
-      width: 100%;
-      padding: 10px 0;
-      font-size: 1rem;
-  }
-  .nav_list li {
-    display: block;
-    width: 100%;
-  }
-  .nav_actions {
-      display: flex;
-      flex-direction: column;
-      align-items: stretch;
-      gap: 10px;
-      padding: 8px 24px 24px;
-      margin-left: 0;
-  }
-  .nav_actions .auth_button {
-      width: 100%;
-      margin: 0;
-      padding: 12px 30px 12px 16px;
-      font-size: 0.95rem;
-  }
-  .profile_nav_link {
-      flex-direction: row;
-      justify-content: flex-start;
-      align-self: stretch;
-      margin: 4px 0 0;
-      text-align: left;
-  }
-}
-
 @media (max-width: 380px) {
     #site_header {
-      padding: 10px 14px;
+        padding-inline: 14px;
     }
+
     #logo {
-      flex-basis: 112px;
-      max-width: 112px;
+        flex-basis: 108px;
+        max-width: 108px;
     }
-    .auth_button {
-      padding: 12px 30px 12px 16px;
-    }
+
     .modal_title {
-      font-size: 2rem;
+        font-size: 2rem;
     }
 }
 
-@media (max-width: 1099px) {
-    #main_navigation {
-        width: min(92vw, clamp(230px, 31vw, 340px));
+@media (min-width: 600px) and (max-width: 1099px) {
+    #site_header {
+        min-height: 82px;
+        padding-inline: 22px;
     }
 
-    .nav_list {
-        gap: clamp(0px, 0.4vw, 4px);
-        padding: clamp(12px, 1.5vw, 16px) clamp(14px, 2.2vw, 24px);
+    #logo {
+        flex-basis: 132px;
+        max-width: 132px;
+    }
+
+    #main_navigation {
+        width: min(88vw, 420px);
     }
 
     .nav_link {
-        padding: clamp(8px, 0.9vw, 10px) 0;
-        font-size: clamp(0.9rem, 1.55vw, 1.05rem);
+        font-size: clamp(1.12rem, 2vw, 1.3rem);
+        padding-block: 12px;
     }
 
     .nav_actions {
-        gap: clamp(8px, 0.75vw, 12px);
-        padding: clamp(6px, 0.7vw, 8px) clamp(14px, 2.2vw, 24px) clamp(14px, 2.2vw, 24px);
+        gap: 14px;
+    }
+}
+
+@media (min-width: 1100px) {
+    #site_header {
+        min-height: 90px;
+        padding-inline: clamp(20px, 2vw, 32px);
+        gap: clamp(14px, 2vw, 28px);
+    }
+
+    #logo {
+        flex: 0 0 clamp(112px, 10vw, 132px);
+        max-width: clamp(112px, 10vw, 132px);
+    }
+
+    #menu_open {
+        display: none;
+    }
+
+    #main_navigation {
+        position: static;
+        display: flex;
+        flex: 1 1 0;
+        min-width: 0;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: clamp(12px, 1.4vw, 22px);
+        width: auto;
+        max-width: none;
+        max-height: none;
+        overflow: visible;
+        background: transparent;
+        box-shadow: none;
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: none;
+        transition: none;
+    }
+
+    .nav_list {
+        flex: 1 1 auto;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: clamp(2px, 0.45vw, 8px);
+        width: auto;
+        min-width: 0;
+        padding: 0;
+    }
+
+    .nav_list li {
+        flex: 0 1 auto;
+        min-width: 0;
+    }
+
+    .nav_link {
+        width: auto;
+        padding: 10px clamp(3px, 0.45vw, 8px);
+        font-size: clamp(0.96rem, 1vw, 1.12rem);
+        line-height: 1.25;
+        text-align: center;
+    }
+
+    .nav_actions {
+        flex: 0 0 auto;
+        flex-direction: row;
+        align-items: center;
+        gap: clamp(14px, 1.4vw, 22px);
+        padding: 0;
+        margin-left: 0;
     }
 
     .nav_actions .auth_button {
-        padding: clamp(8px, 1.1vw, 12px) clamp(20px, 2.75vw, 30px) clamp(8px, 1.1vw, 12px) clamp(12px, 1.5vw, 16px);
-        font-size: clamp(0.85rem, 1.25vw, 0.95rem);
+        width: auto;
+        padding: 9px clamp(12px, 1.2vw, 18px);
+        font-size: clamp(0.88rem, 0.9vw, 1rem);
+        white-space: nowrap;
     }
 
     .auth_button img {
-        width: clamp(22px, 2.55vw, 28px);
-        height: clamp(22px, 2.55vw, 28px);
+        width: clamp(24px, 2vw, 28px);
+        height: clamp(24px, 2vw, 28px);
     }
 
-    .nav_actions .profile_nav_link {
-        order: 0;
-        font-size: clamp(0.72rem, 0.8vw, 0.8rem);
-    }
-
-    .profile_nav_link img {
-        width: clamp(26px, 2.9vw, 32px);
-        height: clamp(26px, 2.9vw, 32px);
-    }
-
-    .nav_actions .auth_button {
-        order: 1;
+    .profile_nav_link {
+        flex: 0 0 auto;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+        margin: 0;
+        text-align: center;
     }
 }
