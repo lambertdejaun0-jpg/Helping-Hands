@@ -1,10 +1,10 @@
-import { initializeApp } from "https://gstatic.com";
-import { getAuth } from "https://gstatic.com";
-import { getFirestore } from "https://gstatic.com";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyC1B29lnjTRHIJbOss0vXDqGapABF3yHgc",
-  authDomain: "://firebaseapp.com",
+  authDomain: "helping-hands-9419d.firebaseapp.com",
   projectId: "helping-hands-9419d",
   storageBucket: "helping-hands-9419d.firebasestorage.app",
   messagingSenderId: "720401773859",
