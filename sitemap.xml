@@ -1,18 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://helpinghandsinc.com/</loc>
+    <loc>https://workers.dev</loc>
+    <lastmod>2026-11-28</lastmod>
+    <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://helpinghandsinc.com/how_it_works.html</loc>
+    <loc>https://workers.devhow_it_works.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://helpinghandsinc.com/our_team.html</loc>
+    <loc>https://workers.devour_team.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://helpinghandsinc.com/community.html</loc>
+    <loc>https://workers.devcommunity.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://helpinghandsinc.com/book_a_session.html</loc>
+    <loc>https://workers.devbook_a_session.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://workers.devprofile.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <priority>0.7</priority>
   </url>
 </urlset>
