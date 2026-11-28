@@ -107,16 +107,11 @@
 .service-meta {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-end;
     border-top: 1px solid var(--border-soft);
     padding-top: 14px;
 }
 
-.duration, .price {
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: var(--color-primary);
-}
 
 .book-btn {
     min-height: 40px;

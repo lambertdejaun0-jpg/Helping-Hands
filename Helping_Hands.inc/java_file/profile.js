@@ -108,6 +108,14 @@ document.addEventListener("DOMContentLoaded", () => {
             const status = ["pending", "upcoming", "completed", "cancelled"].includes(rawStatus)
                 ? rawStatus
                 : "pending";
+            const serviceImages = {
+                "Single Parents Support": "../Media/single_parents_support.png",
+                "Educational and Career Support": "../Media/educational_career_support.png",
+                "Health and Wellness Support": "../Media/health_wellness_support.png",
+                "Pre-natal and Postpartum Counselling": "../Media/prenatal_postpartum_counselling.png"
+            };
+            const serviceName = String(b.service || "Session Booking");
+            const serviceImage = serviceImages[serviceName];
             const meetingType = b.meeting_type === "zoom" ? "Online (Zoom)" : "In person";
             const requestedOn = b.created_at
                 ? new Date(b.created_at).toLocaleDateString()
@@ -115,6 +123,11 @@ document.addEventListener("DOMContentLoaded", () => {
             const canCancel = status === "pending" || status === "upcoming";
             return `
                 <article class="booking-item" data-booking-id="${escapeAttr(b.id)}">
+                    ${serviceImage ? `
+                        <div class="booking-image">
+                            <img src="${escapeAttr(serviceImage)}" alt="${escapeAttr(serviceName)}">
+                        </div>
+                    ` : ""}
                     <div class="booking-body">
                         <div class="booking-top">
                             <span class="booking-title">${escapeHtml(b.service || "Session Booking")}</span>

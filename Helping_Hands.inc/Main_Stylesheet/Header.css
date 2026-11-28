@@ -392,6 +392,23 @@
     }
 }
 
+@media (max-width: 1099px) {
+    .nav_actions .profile_nav_link {
+        order: -1;
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        align-self: center;
+        margin: 0;
+        text-align: center;
+    }
+
+    .nav_actions .auth_button {
+        order: 0;
+    }
+}
+
 @media (min-width: 1100px) {
     #site_header {
         min-height: 90px;
