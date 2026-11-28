@@ -29,9 +29,7 @@
 
 #profile_signed_out[hidden],
 #profile_error[hidden],
-#profile_content[hidden],
-#avatar_input[hidden],
-#remove_avatar_btn[hidden] {
+#profile_content[hidden] {
     display: none !important;
 }
 
@@ -228,37 +226,9 @@
     text-transform: uppercase;
 }
 
-.profile-avatar img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
-
-.profile-avatar-actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
-}
-
 .profile-upload-btn {
     min-height: 34px;
     padding: 6px 14px;
-}
-
-.profile-upload-btn.remove-btn {
-    border-color: transparent;
-    background: transparent;
-    color: var(--color-danger);
-}
-
-.profile-upload-btn.remove-btn:hover {
-    border-color: transparent;
-    text-decoration: underline;
-    background: transparent;
-    color: var(--color-danger);
-    box-shadow: none;
 }
 
 .bookings-header {

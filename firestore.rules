@@ -1,0 +1,55 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function ownsUser(userId) {
+      return signedIn() && request.auth.uid == userId;
+    }
+
+    match /users/{userId} {
+      allow read, create, update: if ownsUser(userId);
+      allow delete: if false;
+    }
+
+    match /bookings/{bookingId} {
+      allow create: if signedIn()
+        && request.resource.data.keys().hasAll([
+          'uid', 'userEmail', 'service', 'meetingType', 'contactEmail', 'status', 'createdAt'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'uid', 'userEmail', 'service', 'meetingType', 'contactEmail', 'status', 'createdAt'
+        ])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.userEmail == request.auth.token.email
+        && request.resource.data.service in [
+          'Single Parents Support',
+          'Educational and Career Support',
+          'Health and Wellness Support',
+          'Pre-natal and Postpartum Counselling'
+        ]
+        && request.resource.data.meetingType == 'zoom'
+        && request.resource.data.contactEmail is string
+        && request.resource.data.status == 'pending'
+        && request.resource.data.createdAt == request.time;
+      allow read: if signedIn() && resource.data.uid == request.auth.uid;
+      allow update: if signedIn()
+        && resource.data.uid == request.auth.uid
+        && resource.data.status in ['pending', 'upcoming']
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status == 'cancelled';
+      allow delete: if false;
+    }
+
+    match /newsletterSubscribers/{subscriberId} {
+      allow create: if request.resource.data.keys().hasAll(['email', 'subscribedAt'])
+        && request.resource.data.keys().hasOnly(['email', 'subscribedAt'])
+        && request.resource.data.email is string
+        && request.resource.data.email.size() <= 254
+        && request.resource.data.subscribedAt == request.time;
+      allow read, update, delete: if false;
+    }
+  }
+}

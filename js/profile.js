@@ -1,5 +1,25 @@
+import {
+    EmailAuthProvider,
+    onAuthStateChanged,
+    reauthenticateWithCredential,
+    signOut,
+    updatePassword,
+    updateProfile
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import {
+    collection,
+    doc,
+    getDoc,
+    getDocs,
+    query,
+    serverTimestamp,
+    setDoc,
+    updateDoc,
+    where
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+import { auth, db } from "./api/firebase-config.js";
+
 document.addEventListener("DOMContentLoaded", () => {
-    const API_URL = "js/api/profile_api.php";
 
     const signedOutBox = document.getElementById("profile_signed_out");
     const contentGrid = document.getElementById("profile_content");
@@ -11,11 +31,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const loadStatus = document.getElementById("profile_load_status");
 
     const avatarEl = document.getElementById("profile_avatar");
-    const avatarInput = document.getElementById("avatar_input");
-    const uploadAvatarBtn = document.getElementById("upload_avatar_btn");
-    const removeAvatarBtn = document.getElementById("remove_avatar_btn");
-    const avatarStatus = document.getElementById("avatar_status");
-
     const displayNameEl = document.getElementById("profile_display_name");
     const emailTextEl = document.getElementById("profile_email_text");
     const createdEl = document.getElementById("profile_created");
@@ -37,31 +52,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const currentPassInput = document.getElementById("current_password");
     const newPassInput = document.getElementById("new_password");
     const passwordStatus = document.getElementById("password_status");
+    let profileData = {};
 
     function setStatus(el, message, type = "") {
         if (!el) return;
         el.textContent = message;
         el.className = "profile-status" + (type ? ` ${type}` : "");
-    }
-
-    async function requestApi(url, options = {}) {
-        const response = await fetch(url, options);
-        const responseText = await response.text();
-        let data;
-
-        try {
-            data = JSON.parse(responseText);
-        } catch {
-            const detail = responseText.trim()
-                ? "The profile server returned a non-JSON response."
-                : "The profile server returned an empty response.";
-            const hint = response.status === 405
-                ? "The web host is rejecting this request method."
-                : "Check that the site is running through a PHP-enabled web server.";
-            throw new Error(`${detail} ${hint} Review the PHP error log. (HTTP ${response.status})`);
-        }
-
-        return { response, data };
     }
 
     function getInitials(name, email) {
@@ -73,14 +69,8 @@ document.addEventListener("DOMContentLoaded", () => {
         return source.slice(0, 2).toUpperCase();
     }
 
-    function renderAvatar(user) {
-        if (user.avatar) {
-            avatarEl.innerHTML = `<img src="${escapeAttr(user.avatar)}" alt="${escapeAttr(user.full_name || "Profile photo")}" loading="lazy">`;
-            removeAvatarBtn.hidden = false;
-        } else {
-            avatarEl.textContent = getInitials(user.full_name, user.email);
-            removeAvatarBtn.hidden = true;
-        }
+    function renderInitials(user) {
+        avatarEl.textContent = getInitials(user.displayName, user.email);
     }
 
     function escapeHtml(str) {
@@ -116,9 +106,10 @@ document.addEventListener("DOMContentLoaded", () => {
             };
             const serviceName = String(b.service || "Session Booking");
             const serviceImage = serviceImages[serviceName];
-            const meetingType = b.meeting_type === "zoom" ? "Online (Zoom)" : "In person";
-            const requestedOn = b.created_at
-                ? new Date(b.created_at).toLocaleDateString()
+            const meetingType = b.meetingType === "zoom" ? "Online (Zoom)" : "In person";
+            const createdAt = b.createdAt?.toDate ? b.createdAt.toDate() : b.createdAt;
+            const requestedOn = createdAt
+                ? new Date(createdAt).toLocaleDateString()
                 : "—";
             const canCancel = status === "pending" || status === "upcoming";
             return `
@@ -136,7 +127,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         <div class="booking-details">
                             <span><strong>Format:</strong> ${meetingType}</span>
                             <span><strong>Requested:</strong> ${escapeHtml(requestedOn)}</span>
-                            ${b.contact_email ? `<span><strong>Contact:</strong> ${escapeHtml(b.contact_email)}</span>` : ""}
+                            ${b.contactEmail ? `<span><strong>Contact:</strong> ${escapeHtml(b.contactEmail)}</span>` : ""}
                         </div>
                     </div>
                     ${canCancel ? `
@@ -154,40 +145,71 @@ document.addEventListener("DOMContentLoaded", () => {
         errorBox.hidden = true;
         contentGrid.hidden = false;
 
-        renderAvatar(user);
-        displayNameEl.textContent = user.full_name || "Client";
+        renderInitials(user);
+        displayNameEl.textContent = user.displayName || "Client";
         emailTextEl.textContent = user.email || "";
-        createdEl.textContent = user.created_at || "—";
-        lastLoginEl.textContent = user.last_login || "—";
+        const createdAt = formatDate(user.createdAt);
+        const lastLoginAt = formatDate(user.lastLoginAt);
+        createdEl.textContent = createdAt === "—" ? formatDate(user.createdAtFallback) : createdAt;
+        lastLoginEl.textContent = lastLoginAt === "—" ? formatDate(user.lastLoginAtFallback) : lastLoginAt;
 
-        nameInput.value = user.full_name || "";
+        nameInput.value = user.displayName || "";
         emailInput.value = user.email || "";
         phoneInput.value = user.phone || "";
 
         renderBookings(bookings);
     }
 
-    async function loadProfile() {
+    function formatDate(value) {
+        if (!value) return "—";
+        const date = value?.toDate ? value.toDate() : new Date(value);
+        return Number.isNaN(date.getTime()) ? "—" : date.toLocaleDateString();
+    }
+
+    async function loadProfile(user = auth.currentUser) {
         signedOutBox.hidden = true;
         errorBox.hidden = true;
         contentGrid.hidden = true;
+        if (!user) {
+            signedOutBox.hidden = false;
+            setStatus(loadStatus, "Please log in to view your account.");
+            return;
+        }
+
         try {
-            const { response: res, data } = await requestApi(`${API_URL}?action=get`, {
-                credentials: "same-origin"
-            });
-            if (res.status === 401) {
-                signedOutBox.hidden = false;
-                setStatus(loadStatus, "Please log in to view your account.", "");
-                return;
+            const userRef = doc(db, "users", user.uid);
+            const userSnapshot = await getDoc(userRef);
+            if (!userSnapshot.exists()) {
+                profileData = {
+                    uid: user.uid,
+                    displayName: user.displayName || "",
+                    email: user.email || "",
+                    phone: "",
+                    createdAt: serverTimestamp(),
+                    lastLoginAt: serverTimestamp()
+                };
+                await setDoc(userRef, profileData);
+            } else {
+                profileData = userSnapshot.data();
             }
-            if (!res.ok || !data.success) {
-                throw new Error(data.error || "Could not load your profile.");
-            }
-            populateProfile(data.user, data.bookings || []);
+
+            const bookingsSnapshot = await getDocs(query(
+                collection(db, "bookings"),
+                where("uid", "==", user.uid)
+            ));
+            const bookings = bookingsSnapshot.docs.map((booking) => ({ id: booking.id, ...booking.data() }));
+            populateProfile({
+                ...profileData,
+                displayName: profileData.displayName || user.displayName || "",
+                email: user.email || profileData.email,
+                phone: profileData.phone || "",
+                createdAtFallback: user.metadata.creationTime,
+                lastLoginAtFallback: user.metadata.lastSignInTime
+            }, bookings);
             setStatus(loadStatus, "");
         } catch (err) {
             errorBox.hidden = false;
-            errorMessage.textContent = err.message || "Unable to load your profile. Please try again.";
+            errorMessage.textContent = err.message || "Unable to load your profile. Check your Firebase rules and try again.";
         }
     }
 
@@ -199,7 +221,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    retryBtn?.addEventListener("click", loadProfile);
+    retryBtn?.addEventListener("click", () => loadProfile());
 
     resetPasswordBtn?.addEventListener("click", () => {
         passwordForm.reset();
@@ -216,70 +238,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     logoutBtn?.addEventListener("click", async () => {
         try {
-            const { response: res, data } = await requestApi(API_URL, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                credentials: "same-origin",
-                body: JSON.stringify({ action: "logout" })
-            });
-            if (!res.ok || !data.success) {
-                throw new Error(data.error || "Could not log out.");
-            }
-            window.location.reload();
+            await signOut(auth);
         } catch (err) {
             setStatus(profileStatus, err.message || "Unable to log out. Please try again.", "error");
-        }
-    });
-
-    uploadAvatarBtn?.addEventListener("click", () => avatarInput.click());
-
-    avatarInput?.addEventListener("change", async () => {
-        const file = avatarInput.files?.[0];
-        if (!file) return;
-
-        setStatus(avatarStatus, "Uploading photo...");
-        const formData = new FormData();
-        formData.append("action", "upload_avatar");
-        formData.append("avatar", file);
-
-        try {
-            const { response: res, data } = await requestApi(API_URL, {
-                method: "POST",
-                body: formData,
-                credentials: "same-origin"
-            });
-            if (!res.ok || !data.success) {
-                setStatus(avatarStatus, data.error || "Upload failed.", "error");
-                return;
-            }
-            renderAvatar({ avatar: data.avatar, full_name: nameInput.value, email: emailInput.value });
-            setStatus(avatarStatus, data.message, "success");
-        } catch (err) {
-            setStatus(avatarStatus, err.message || "Network error while uploading.", "error");
-        } finally {
-            avatarInput.value = "";
-        }
-    });
-
-    removeAvatarBtn?.addEventListener("click", async () => {
-        setStatus(avatarStatus, "Removing photo...");
-        const formData = new FormData();
-        formData.append("action", "remove_avatar");
-
-        try {
-            const { response: res, data } = await requestApi(API_URL, {
-                method: "POST",
-                body: formData,
-                credentials: "same-origin"
-            });
-            if (!res.ok || !data.success) {
-                setStatus(avatarStatus, data.error || "Could not remove photo.", "error");
-                return;
-            }
-            renderAvatar({ avatar: "", full_name: nameInput.value, email: emailInput.value });
-            setStatus(avatarStatus, data.message, "success");
-        } catch (err) {
-            setStatus(avatarStatus, err.message || "Network error.", "error");
         }
     });
 
@@ -288,26 +249,16 @@ document.addEventListener("DOMContentLoaded", () => {
         setStatus(profileStatus, "Saving changes...");
 
         try {
-            const { response: res, data } = await requestApi(API_URL, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                credentials: "same-origin",
-                body: JSON.stringify({
-                    action: "update_details",
-                    full_name: nameInput.value.trim(),
-                    email: emailInput.value.trim(),
-                    phone: phoneInput.value.trim()
-                })
-            });
-            if (!res.ok || !data.success) {
-                setStatus(profileStatus, data.error || "Could not update profile.", "error");
-                return;
-            }
-            populateProfile(data.user, []);
-            await loadProfile();
-            setStatus(profileStatus, data.message, "success");
+            const user = auth.currentUser;
+            const displayName = nameInput.value.trim();
+            const phone = phoneInput.value.trim();
+            await updateProfile(user, { displayName });
+            await updateDoc(doc(db, "users", user.uid), { displayName, phone });
+            profileData = { ...profileData, displayName, phone };
+            populateProfile({ ...profileData, email: user.email }, []);
+            setStatus(profileStatus, "Profile updated.", "success");
         } catch (err) {
-            setStatus(profileStatus, err.message || "Network error while saving.", "error");
+            setStatus(profileStatus, err.message || "Could not update your profile.", "error");
         }
     });
 
@@ -319,21 +270,9 @@ document.addEventListener("DOMContentLoaded", () => {
         setStatus(bookingsStatus, "Cancelling booking...");
 
         try {
-            const { response: res, data } = await requestApi(API_URL, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                credentials: "same-origin",
-                body: JSON.stringify({
-                    action: "cancel_booking",
-                    booking_id: bookingId
-                })
-            });
-            if (!res.ok || !data.success) {
-                setStatus(bookingsStatus, data.error || "Could not cancel booking.", "error");
-                return;
-            }
-            setStatus(bookingsStatus, data.message, "success");
-            loadProfile();
+            await updateDoc(doc(db, "bookings", bookingId), { status: "cancelled" });
+            setStatus(bookingsStatus, "Booking cancelled.", "success");
+            await loadProfile();
         } catch (err) {
             setStatus(bookingsStatus, err.message || "Network error.", "error");
         }
@@ -344,26 +283,18 @@ document.addEventListener("DOMContentLoaded", () => {
         setStatus(passwordStatus, "Updating password...");
 
         try {
-            const { response: res, data } = await requestApi(API_URL, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                credentials: "same-origin",
-                body: JSON.stringify({
-                    action: "change_password",
-                    current_password: currentPassInput.value,
-                    new_password: newPassInput.value
-                })
-            });
-            if (!res.ok || !data.success) {
-                setStatus(passwordStatus, data.error || "Could not update password.", "error");
-                return;
-            }
+            const user = auth.currentUser;
+            const credential = EmailAuthProvider.credential(user.email, currentPassInput.value);
+            await reauthenticateWithCredential(user, credential);
+            await updatePassword(user, newPassInput.value);
             passwordForm.reset();
-            setStatus(passwordStatus, data.message, "success");
+            setStatus(passwordStatus, "Password updated.", "success");
         } catch (err) {
-            setStatus(passwordStatus, err.message || "Network error.", "error");
+            setStatus(passwordStatus, err.code === "auth/wrong-password"
+                ? "Current password is incorrect."
+                : err.message || "Could not update your password.", "error");
         }
     });
 
-    loadProfile();
+    onAuthStateChanged(auth, (user) => loadProfile(user));
 });

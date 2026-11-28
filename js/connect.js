@@ -1,5 +1,7 @@
-const componentsDirectory = new URL("components/", document.currentScript.src);
-const apiDirectory = new URL("api/", document.currentScript.src);
+import { addDoc, collection, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+import { db } from "./api/firebase-config.js";
+
+const componentsDirectory = new URL("components/", import.meta.url);
 
 document.addEventListener("DOMContentLoaded", async () => {
     const loadComponent = async (file, placeholderId) => {
@@ -48,32 +50,15 @@ function setupNewsletterForm() {
         submitButton.disabled = true;
 
         try {
-            const response = await fetch(new URL("newsletter_api.php", apiDirectory), {
-                method: "POST",
-                headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
-                body: new URLSearchParams(new FormData(form)),
-                credentials: "same-origin"
+            const emailInput = form.querySelector('input[type="email"]');
+            const email = emailInput?.value.trim().toLowerCase();
+            if (!email) throw new Error("Enter a valid email address.");
+            await addDoc(collection(db, "newsletterSubscribers"), {
+                email,
+                subscribedAt: serverTimestamp()
             });
-            const responseText = await response.text();
-            if (response.status === 405) {
-                throw new Error("The server is blocking newsletter requests. Please contact the site administrator.");
-            }
-
-            let result;
-            try {
-                result = JSON.parse(responseText);
-            } catch {
-                throw new Error("The server returned an invalid response. Please try again later.");
-            }
-
-            if (!response.ok || !result.success) {
-                throw new Error(result.error || "Subscription failed. Please try again later.");
-            }
-
-            status.textContent = result.message;
-            if (result.email_sent) {
-                form.reset();
-            }
+            status.textContent = "Thanks for subscribing.";
+            form.reset();
         } catch (error) {
             status.textContent = error instanceof Error
                 ? error.message

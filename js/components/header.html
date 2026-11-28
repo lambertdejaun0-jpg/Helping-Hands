@@ -49,7 +49,11 @@
             </a>
         </p>
 
-        <form id="email_auth_form" class="auth_form" action="js/api/auth_api.php" method="POST">
+        <form id="email_auth_form" class="auth_form">
+            <div class="form_group" id="auth_name_group" hidden>
+                <label for="auth_name">Full Name</label>
+                <input type="text" id="auth_name" name="name" autocomplete="name" maxlength="100">
+            </div>
             <div class="form_group">
                 <label for="auth_email">Email Address</label>
                 <input type="email" id="auth_email" name="email" autocomplete="email" required>
@@ -61,6 +65,7 @@
             <button type="submit" class="submit_btn">
                 Create Account
             </button>
+            <button type="button" class="password-reset-link" data-password-reset hidden>Forgot password?</button>
             <p class="profile-status" id="auth_status" role="status" aria-live="polite"></p>
         </form>
     </div>

@@ -1,4 +1,15 @@
 
+import {
+    createUserWithEmailAndPassword,
+    onAuthStateChanged,
+    sendPasswordResetEmail,
+    signInWithEmailAndPassword,
+    signOut,
+    updateProfile
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import { doc, serverTimestamp, setDoc } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+import { auth, db } from "./api/firebase-config.js";
+
 document.addEventListener("siteComponentsLoaded", () => {
 const menuToggle = document.getElementById("menu_open");
 const mainNav = document.getElementById("main_navigation");
@@ -45,6 +56,9 @@ const authPrompt = document.getElementById("auth_prompt");
 const authForm = document.getElementById("email_auth_form");
 const passwordInput = document.getElementById("auth_password");
 const submitButton = document.querySelector(".submit_btn");
+const nameGroup = document.getElementById("auth_name_group");
+const nameInput = document.getElementById("auth_name");
+const passwordResetButton = document.querySelector("[data-password-reset]");
 
 let isSignUpMode = true;
 
@@ -64,6 +78,7 @@ function setAuthMode(isSignUp) {
     }
 
     titleText.textContent = isSignUp ? "Sign Up" : "Log In";
+    if (passwordResetButton) passwordResetButton.hidden = isSignUp;
 
     authPrompt.textContent = isSignUp
         ? "Already have an account?"
@@ -71,7 +86,10 @@ function setAuthMode(isSignUp) {
 
     toggleLink.textContent = isSignUp ? "Log In" : "Sign Up";
 
-    authForm.action = "js/api/auth_api.php";
+    if (nameGroup && nameInput) {
+        nameGroup.hidden = !isSignUp;
+        nameInput.required = isSignUp;
+    }
 
     passwordInput.autocomplete = isSignUp
         ? "new-password"
@@ -94,6 +112,8 @@ function openAuthModal(isSignUp) {
 
     setAuthMode(isSignUp);
     authModal.classList.add("show");
+    authModal.setAttribute("aria-hidden", "false");
+    document.getElementById("auth_email")?.focus();
 }
 
 window.openAuthModal = (mode = "signup") => {
@@ -106,11 +126,9 @@ if (authForm) {
         const status = document.getElementById("auth_status");
         const submitLabel = submitButton.textContent;
         const formData = new FormData(authForm);
-        const payload = {
-            action: isSignUpMode ? "signup" : "login",
-            email: formData.get("email"),
-            password: formData.get("password")
-        };
+        const email = String(formData.get("email") || "").trim();
+        const password = String(formData.get("password") || "");
+        const name = String(formData.get("name") || "").trim();
 
         if (status) {
             status.textContent = isSignUpMode ? "Creating your account..." : "Signing in...";
@@ -119,35 +137,37 @@ if (authForm) {
         submitButton.disabled = true;
 
         try {
-            const response = await fetch("js/api/auth_api.php", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                credentials: "same-origin",
-                body: JSON.stringify(payload)
-            });
-
-            const responseText = await response.text();
-            let data;
-            try {
-                data = JSON.parse(responseText);
-            } catch {
-                const detail = responseText.trim()
-                    ? "The authentication server returned a non-JSON response."
-                    : "The authentication server returned an empty response.";
-                const hint = response.status === 405
-                    ? "The web host is rejecting the POST request."
-                    : "Check that the site is running through a PHP-enabled web server.";
-                throw new Error(`${detail} ${hint} Review the PHP error log. (HTTP ${response.status})`);
-            }
-
-            if (!response.ok || !data.success) {
-                throw new Error(data.error || "Authentication failed. Please try again.");
+            if (isSignUpMode) {
+                const credential = await createUserWithEmailAndPassword(auth, email, password);
+                await updateProfile(credential.user, { displayName: name });
+                await setDoc(doc(db, "users", credential.user.uid), {
+                    uid: credential.user.uid,
+                    displayName: name,
+                    email,
+                    phone: "",
+                    createdAt: serverTimestamp(),
+                    lastLoginAt: serverTimestamp()
+                });
+            } else {
+                const credential = await signInWithEmailAndPassword(auth, email, password);
+                await setDoc(doc(db, "users", credential.user.uid), {
+                    uid: credential.user.uid,
+                    email: credential.user.email,
+                    lastLoginAt: serverTimestamp()
+                }, { merge: true });
             }
             closeAuthModal();
             window.location.reload();
         } catch (error) {
             if (status) {
-                status.textContent = error.message || "Unable to connect. Please try again.";
+                const messages = {
+                    "auth/email-already-in-use": "An account already exists for this email. Log in instead.",
+                    "auth/invalid-credential": "Email or password is incorrect.",
+                    "auth/invalid-email": "Enter a valid email address.",
+                    "auth/weak-password": "Choose a password with at least 6 characters.",
+                    "auth/too-many-requests": "Too many attempts. Please try again later."
+                };
+                status.textContent = messages[error.code] || error.message || "Unable to connect. Please try again.";
                 status.className = "profile-status error";
             }
         } finally {
@@ -162,14 +182,45 @@ function closeAuthModal() {
     if (!authModal) return;
 
     authModal.classList.remove("show");
+    authModal.setAttribute("aria-hidden", "true");
 }
 
 
 if (authTrigger) {
     authTrigger.addEventListener("click", () => {
-        openAuthModal(true);
+        if (auth.currentUser) {
+            signOut(auth).then(() => window.location.reload());
+        } else {
+            openAuthModal(true);
+        }
     });
 }
+
+onAuthStateChanged(auth, (user) => {
+    const triggerLabel = authTrigger?.querySelector("span");
+    if (triggerLabel) triggerLabel.textContent = user ? "Log Out" : "Log In / Sign Up";
+});
+
+document.getElementById("email_auth_form")?.addEventListener("click", async (event) => {
+    const resetButton = event.target.closest("[data-password-reset]");
+    if (!resetButton) return;
+    event.preventDefault();
+    const email = document.getElementById("auth_email")?.value.trim();
+    const status = document.getElementById("auth_status");
+    if (!email) {
+        status.textContent = "Enter your email address first.";
+        status.className = "profile-status error";
+        return;
+    }
+    try {
+        await sendPasswordResetEmail(auth, email);
+        status.textContent = "Password reset email sent.";
+        status.className = "profile-status success";
+    } catch (error) {
+        status.textContent = error.message || "Could not send a password reset email.";
+        status.className = "profile-status error";
+    }
+});
 
 
 if (closeModal) {

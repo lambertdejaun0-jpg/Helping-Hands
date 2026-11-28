@@ -278,6 +278,25 @@
 .submit_btn:hover {
     background-color: var(--color-accent-hover);
 }
+.password-reset-link {
+    display: block;
+    margin: 12px auto 0;
+    padding: 6px 8px;
+    border: 0;
+    background: transparent;
+    color: var(--color-primary);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+.password-reset-link:hover {
+    color: var(--color-primary-hover);
+}
+.password-reset-link[hidden] {
+    display: none;
+}
 .modal_overlay {
     position: fixed;
     top: 0; 
