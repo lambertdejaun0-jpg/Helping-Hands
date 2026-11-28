@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-    const apiUrl = "../php_files/profile_api.php";
+    const apiUrl = "js/api/profile_api.php";
     const modal = document.getElementById("booking_modal");
     const closeButton = document.getElementById("close_booking_modal");
     const title = document.getElementById("modal_service_title");

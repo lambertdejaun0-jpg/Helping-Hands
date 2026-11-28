@@ -4,7 +4,7 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 function getDataDir() {
-    $dir = __DIR__ . '/../DB';
+    $dir = __DIR__ . '/data';
     if (!is_dir($dir) && !mkdir($dir, 0755, true) && !is_dir($dir)) {
         error_log('Unable to create the Helping Hands database directory.');
         jsonResponse(false, 'The database is unavailable.', [], 500);
@@ -13,7 +13,7 @@ function getDataDir() {
 }
 
 function getAvatarsDir() {
-    $dir = getDataDir() . '/avatars';
+    $dir = dirname(__DIR__, 2) . '/img/avatars';
     if (!is_dir($dir) && !mkdir($dir, 0755, true) && !is_dir($dir)) {
         error_log('Unable to create the Helping Hands avatar directory.');
         jsonResponse(false, 'Profile photo storage is unavailable.', [], 500);

@@ -1,4 +1,5 @@
-const componentsDirectory = new URL("../Helping_Hands.inc/HTML_files/", document.currentScript.src);
+const componentsDirectory = new URL("components/", document.currentScript.src);
+const apiDirectory = new URL("api/", document.currentScript.src);
 
 document.addEventListener("DOMContentLoaded", async () => {
     const loadComponent = async (file, placeholderId) => {
@@ -47,7 +48,7 @@ function setupNewsletterForm() {
         submitButton.disabled = true;
 
         try {
-            const response = await fetch(new URL("../php_files/newsletter_api.php", componentsDirectory), {
+            const response = await fetch(new URL("newsletter_api.php", apiDirectory), {
                 method: "POST",
                 headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
                 body: new URLSearchParams(new FormData(form)),

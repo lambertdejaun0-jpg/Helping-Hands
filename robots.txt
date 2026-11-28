@@ -1,6 +1,4 @@
 User-agent: *
 Allow: /
 
-Disallow: /Helping_Hands.inc/php_files/
-
 Sitemap: https://helpinghandsinc.com/sitemap.xml

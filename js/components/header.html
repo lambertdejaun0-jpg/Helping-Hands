@@ -1,6 +1,6 @@
 <header id="site_header">
     <a href="index.html#hero" id="logo" aria-label="Helping Hands home">
-        <img src="../../img/Helping_hands_logo.png" alt="Helping Hands Logo" loading="lazy">
+        <img src="img/Helping_hands_logo.png" alt="Helping Hands Logo" loading="lazy">
     </a>
 
     <nav id="main_navigation" aria-label="Main navigation">
@@ -14,11 +14,11 @@
         </ul>
         <div class="nav_actions">
             <button id="auth_trigger" type="button" class="auth_button">
-                <img src="../../img/profile_blue.png" alt="" loading="lazy">
+                <img src="img/profile_blue.png" alt="" loading="lazy">
                 <span>Log In / Sign Up</span>
             </button>
-            <a href="Profile.html" class="profile_nav_link" aria-label="My Profile">
-                <img src="../../img/Acc2.png" alt="" loading="lazy">
+            <a href="profile.html" class="profile_nav_link" aria-label="My Profile">
+                <img src="img/Acc2.png" alt="" loading="lazy">
                 <span>ACCOUNT</span>
             </a>
         </div>
@@ -49,7 +49,7 @@
             </a>
         </p>
 
-        <form id="email_auth_form" class="auth_form" action="../php_files/auth_api.php" method="POST">
+        <form id="email_auth_form" class="auth_form" action="js/api/auth_api.php" method="POST">
             <div class="form_group">
                 <label for="auth_email">Email Address</label>
                 <input type="email" id="auth_email" name="email" autocomplete="email" required>

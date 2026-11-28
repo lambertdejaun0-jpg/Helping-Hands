@@ -203,7 +203,7 @@ if ($action === 'upload_avatar') {
         jsonResponse(false, 'Failed to save uploaded photo.', [], 500);
     }
 
-    $publicAvatarUrl = '../DB/avatars/' . $fileName . '?v=' . time();
+    $publicAvatarUrl = 'img/avatars/' . $fileName . '?v=' . time();
     $users[$userIndex]['avatar'] = $publicAvatarUrl;
 
     if (!writeJsonStore('users.json', $users)) {

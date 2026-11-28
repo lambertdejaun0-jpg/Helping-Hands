@@ -71,7 +71,7 @@ function setAuthMode(isSignUp) {
 
     toggleLink.textContent = isSignUp ? "Log In" : "Sign Up";
 
-    authForm.action = "../php_files/auth_api.php";
+    authForm.action = "js/api/auth_api.php";
 
     passwordInput.autocomplete = isSignUp
         ? "new-password"
@@ -119,7 +119,7 @@ if (authForm) {
         submitButton.disabled = true;
 
         try {
-            const response = await fetch("../php_files/auth_api.php", {
+            const response = await fetch("js/api/auth_api.php", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 credentials: "same-origin",

@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-    const API_URL = "../php_files/profile_api.php";
+    const API_URL = "js/api/profile_api.php";
 
     const signedOutBox = document.getElementById("profile_signed_out");
     const contentGrid = document.getElementById("profile_content");
@@ -109,10 +109,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 ? rawStatus
                 : "pending";
             const serviceImages = {
-                "Single Parents Support": "../../img/single_parents_support.png",
-                "Educational and Career Support": "../../img/educational_career_support.png",
-                "Health and Wellness Support": "../../img/health_wellness_support.png",
-                "Pre-natal and Postpartum Counselling": "../../img/prenatal_postpartum_counselling.png"
+                "Single Parents Support": "img/single_parents_support.png",
+                "Educational and Career Support": "img/educational_career_support.png",
+                "Health and Wellness Support": "img/health_wellness_support.png",
+                "Pre-natal and Postpartum Counselling": "img/prenatal_postpartum_counselling.png"
             };
             const serviceName = String(b.service || "Session Booking");
             const serviceImage = serviceImages[serviceName];
