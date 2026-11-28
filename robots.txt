@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://helpinghandsinc.com/sitemap.xml
+Sitemap: https://helping-hands-inc.lambertdejaun0.workers.dev/sitemap.xml
